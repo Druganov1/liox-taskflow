@@ -1,0 +1,429 @@
+<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 215 70" width="215" height="70">
+	<title>TaskFlow - dark-svg</title>
+	<defs>
+		<clipPath clipPathUnits="userSpaceOnUse" id="cp1">
+			<path d="m9.64 3.38h197.75v56.24h-197.75z"/>
+		</clipPath>
+		<clipPath clipPathUnits="userSpaceOnUse" id="cp2">
+			<path d="m37.71 59.63c-15.53-0.01-28.12-12.6-28.12-28.13 0-15.53 12.59-28.13 28.12-28.13h141.56c15.53 0 28.12 12.6 28.12 28.13 0 15.53-12.59 28.12-28.12 28.12z"/>
+		</clipPath>
+		<linearGradient id="g1" x2="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(-197.754,0,0,-56.25,207.395,59.625)">
+			<stop offset="0" stop-color="#ffc808"/>
+			<stop offset=".004" stop-color="#fec708"/>
+			<stop offset=".008" stop-color="#fdc708"/>
+			<stop offset=".012" stop-color="#fcc608"/>
+			<stop offset=".016" stop-color="#fcc508"/>
+			<stop offset=".02" stop-color="#fbc509"/>
+			<stop offset=".023" stop-color="#fac409"/>
+			<stop offset=".027" stop-color="#f9c309"/>
+			<stop offset=".031" stop-color="#f8c309"/>
+			<stop offset=".035" stop-color="#f7c209"/>
+			<stop offset=".039" stop-color="#f6c209"/>
+			<stop offset=".043" stop-color="#f5c109"/>
+			<stop offset=".047" stop-color="#f5c009"/>
+			<stop offset=".051" stop-color="#f4c00a"/>
+			<stop offset=".055" stop-color="#f3bf0a"/>
+			<stop offset=".059" stop-color="#f2be0a"/>
+			<stop offset=".063" stop-color="#f1be0a"/>
+			<stop offset=".066" stop-color="#f0bd0a"/>
+			<stop offset=".07" stop-color="#efbc0a"/>
+			<stop offset=".074" stop-color="#efbc0a"/>
+			<stop offset=".078" stop-color="#eebb0a"/>
+			<stop offset=".082" stop-color="#edbb0b"/>
+			<stop offset=".086" stop-color="#ecba0b"/>
+			<stop offset=".09" stop-color="#ebb90b"/>
+			<stop offset=".094" stop-color="#eab90b"/>
+			<stop offset=".098" stop-color="#e9b80b"/>
+			<stop offset=".102" stop-color="#e8b70b"/>
+			<stop offset=".105" stop-color="#e8b70b"/>
+			<stop offset=".109" stop-color="#e7b60c"/>
+			<stop offset=".113" stop-color="#e6b50c"/>
+			<stop offset=".117" stop-color="#e5b50c"/>
+			<stop offset=".121" stop-color="#e4b40c"/>
+			<stop offset=".125" stop-color="#e3b40c"/>
+			<stop offset=".129" stop-color="#e2b30c"/>
+			<stop offset=".133" stop-color="#e2b20c"/>
+			<stop offset=".137" stop-color="#e1b20c"/>
+			<stop offset=".141" stop-color="#e0b10d"/>
+			<stop offset=".145" stop-color="#dfb00d"/>
+			<stop offset=".148" stop-color="#deb00d"/>
+			<stop offset=".152" stop-color="#ddaf0d"/>
+			<stop offset=".156" stop-color="#dcae0d"/>
+			<stop offset=".16" stop-color="#dbae0d"/>
+			<stop offset=".164" stop-color="#dbad0d"/>
+			<stop offset=".168" stop-color="#daad0d"/>
+			<stop offset=".172" stop-color="#d9ac0e"/>
+			<stop offset=".176" stop-color="#d8ab0e"/>
+			<stop offset=".18" stop-color="#d7ab0e"/>
+			<stop offset=".184" stop-color="#d6aa0e"/>
+			<stop offset=".188" stop-color="#d5a90e"/>
+			<stop offset=".191" stop-color="#d4a90e"/>
+			<stop offset=".195" stop-color="#d4a80e"/>
+			<stop offset=".199" stop-color="#d3a70f"/>
+			<stop offset=".203" stop-color="#d2a70f"/>
+			<stop offset=".207" stop-color="#d1a60f"/>
+			<stop offset=".211" stop-color="#d0a60f"/>
+			<stop offset=".215" stop-color="#cfa50f"/>
+			<stop offset=".219" stop-color="#cea40f"/>
+			<stop offset=".223" stop-color="#cea40f"/>
+			<stop offset=".227" stop-color="#cda30f"/>
+			<stop offset=".23" stop-color="#cca210"/>
+			<stop offset=".234" stop-color="#cba210"/>
+			<stop offset=".238" stop-color="#caa110"/>
+			<stop offset=".242" stop-color="#c9a010"/>
+			<stop offset=".246" stop-color="#c8a010"/>
+			<stop offset=".25" stop-color="#c79f10"/>
+			<stop offset=".254" stop-color="#c79f10"/>
+			<stop offset=".258" stop-color="#c69e10"/>
+			<stop offset=".262" stop-color="#c59d11"/>
+			<stop offset=".266" stop-color="#c49d11"/>
+			<stop offset=".27" stop-color="#c39c11"/>
+			<stop offset=".273" stop-color="#c29b11"/>
+			<stop offset=".277" stop-color="#c19b11"/>
+			<stop offset=".281" stop-color="#c19a11"/>
+			<stop offset=".285" stop-color="#c09911"/>
+			<stop offset=".289" stop-color="#bf9911"/>
+			<stop offset=".293" stop-color="#be9812"/>
+			<stop offset=".297" stop-color="#bd9812"/>
+			<stop offset=".301" stop-color="#bc9712"/>
+			<stop offset=".305" stop-color="#bb9612"/>
+			<stop offset=".309" stop-color="#ba9612"/>
+			<stop offset=".313" stop-color="#ba9512"/>
+			<stop offset=".316" stop-color="#b99412"/>
+			<stop offset=".32" stop-color="#b89413"/>
+			<stop offset=".324" stop-color="#b79313"/>
+			<stop offset=".328" stop-color="#b69213"/>
+			<stop offset=".332" stop-color="#b59213"/>
+			<stop offset=".336" stop-color="#b49113"/>
+			<stop offset=".34" stop-color="#b49113"/>
+			<stop offset=".344" stop-color="#b39013"/>
+			<stop offset=".348" stop-color="#b28f13"/>
+			<stop offset=".352" stop-color="#b18f14"/>
+			<stop offset=".355" stop-color="#b08e14"/>
+			<stop offset=".359" stop-color="#af8d14"/>
+			<stop offset=".363" stop-color="#ae8d14"/>
+			<stop offset=".367" stop-color="#ad8c14"/>
+			<stop offset=".371" stop-color="#ad8b14"/>
+			<stop offset=".375" stop-color="#ac8b14"/>
+			<stop offset=".379" stop-color="#ab8a14"/>
+			<stop offset=".383" stop-color="#aa8a15"/>
+			<stop offset=".387" stop-color="#a98915"/>
+			<stop offset=".391" stop-color="#a88815"/>
+			<stop offset=".395" stop-color="#a78815"/>
+			<stop offset=".398" stop-color="#a78715"/>
+			<stop offset=".402" stop-color="#a68615"/>
+			<stop offset=".406" stop-color="#a58615"/>
+			<stop offset=".41" stop-color="#a48515"/>
+			<stop offset=".414" stop-color="#a38416"/>
+			<stop offset=".418" stop-color="#a28416"/>
+			<stop offset=".422" stop-color="#a18316"/>
+			<stop offset=".426" stop-color="#a08316"/>
+			<stop offset=".43" stop-color="#a08216"/>
+			<stop offset=".434" stop-color="#9f8116"/>
+			<stop offset=".438" stop-color="#9e8116"/>
+			<stop offset=".441" stop-color="#9d8017"/>
+			<stop offset=".445" stop-color="#9c7f17"/>
+			<stop offset=".449" stop-color="#9b7f17"/>
+			<stop offset=".453" stop-color="#9a7e17"/>
+			<stop offset=".457" stop-color="#9a7d17"/>
+			<stop offset=".461" stop-color="#997d17"/>
+			<stop offset=".465" stop-color="#987c17"/>
+			<stop offset=".469" stop-color="#977c17"/>
+			<stop offset=".473" stop-color="#967b18"/>
+			<stop offset=".477" stop-color="#957a18"/>
+			<stop offset=".48" stop-color="#947a18"/>
+			<stop offset=".484" stop-color="#937918"/>
+			<stop offset=".488" stop-color="#937818"/>
+			<stop offset=".492" stop-color="#927818"/>
+			<stop offset=".496" stop-color="#917718"/>
+			<stop offset=".5" stop-color="#907618"/>
+			<stop offset=".504" stop-color="#8f7619"/>
+			<stop offset=".508" stop-color="#8e7519"/>
+			<stop offset=".512" stop-color="#8d7519"/>
+			<stop offset=".516" stop-color="#8d7419"/>
+			<stop offset=".52" stop-color="#8c7319"/>
+			<stop offset=".523" stop-color="#8b7319"/>
+			<stop offset=".527" stop-color="#8a7219"/>
+			<stop offset=".531" stop-color="#89711a"/>
+			<stop offset=".535" stop-color="#88711a"/>
+			<stop offset=".539" stop-color="#87701a"/>
+			<stop offset=".543" stop-color="#866f1a"/>
+			<stop offset=".547" stop-color="#866f1a"/>
+			<stop offset=".551" stop-color="#856e1a"/>
+			<stop offset=".555" stop-color="#846e1a"/>
+			<stop offset=".559" stop-color="#836d1a"/>
+			<stop offset=".563" stop-color="#826c1b"/>
+			<stop offset=".566" stop-color="#816c1b"/>
+			<stop offset=".57" stop-color="#806b1b"/>
+			<stop offset=".574" stop-color="#7f6a1b"/>
+			<stop offset=".578" stop-color="#7f6a1b"/>
+			<stop offset=".582" stop-color="#7e691b"/>
+			<stop offset=".586" stop-color="#7d681b"/>
+			<stop offset=".59" stop-color="#7c681b"/>
+			<stop offset=".594" stop-color="#7b671c"/>
+			<stop offset=".598" stop-color="#7a671c"/>
+			<stop offset=".602" stop-color="#79661c"/>
+			<stop offset=".605" stop-color="#79651c"/>
+			<stop offset=".609" stop-color="#78651c"/>
+			<stop offset=".613" stop-color="#77641c"/>
+			<stop offset=".617" stop-color="#76631c"/>
+			<stop offset=".621" stop-color="#75631c"/>
+			<stop offset=".625" stop-color="#74621d"/>
+			<stop offset=".629" stop-color="#73611d"/>
+			<stop offset=".633" stop-color="#72611d"/>
+			<stop offset=".637" stop-color="#72601d"/>
+			<stop offset=".641" stop-color="#71601d"/>
+			<stop offset=".645" stop-color="#705f1d"/>
+			<stop offset=".648" stop-color="#6f5e1d"/>
+			<stop offset=".652" stop-color="#6e5e1e"/>
+			<stop offset=".656" stop-color="#6d5d1e"/>
+			<stop offset=".66" stop-color="#6c5c1e"/>
+			<stop offset=".664" stop-color="#6c5c1e"/>
+			<stop offset=".668" stop-color="#6b5b1e"/>
+			<stop offset=".672" stop-color="#6a5a1e"/>
+			<stop offset=".676" stop-color="#695a1e"/>
+			<stop offset=".68" stop-color="#68591e"/>
+			<stop offset=".684" stop-color="#67591f"/>
+			<stop offset=".688" stop-color="#66581f"/>
+			<stop offset=".691" stop-color="#65571f"/>
+			<stop offset=".695" stop-color="#65571f"/>
+			<stop offset=".699" stop-color="#64561f"/>
+			<stop offset=".703" stop-color="#63551f"/>
+			<stop offset=".707" stop-color="#62551f"/>
+			<stop offset=".711" stop-color="#61541f"/>
+			<stop offset=".715" stop-color="#605320"/>
+			<stop offset=".719" stop-color="#5f5320"/>
+			<stop offset=".723" stop-color="#5f5220"/>
+			<stop offset=".727" stop-color="#5e5220"/>
+			<stop offset=".73" stop-color="#5d5120"/>
+			<stop offset=".734" stop-color="#5c5020"/>
+			<stop offset=".738" stop-color="#5b5020"/>
+			<stop offset=".742" stop-color="#5a4f21"/>
+			<stop offset=".746" stop-color="#594e21"/>
+			<stop offset=".75" stop-color="#584e21"/>
+			<stop offset=".754" stop-color="#584d21"/>
+			<stop offset=".758" stop-color="#574c21"/>
+			<stop offset=".762" stop-color="#564c21"/>
+			<stop offset=".766" stop-color="#554b21"/>
+			<stop offset=".77" stop-color="#544b21"/>
+			<stop offset=".773" stop-color="#534a22"/>
+			<stop offset=".777" stop-color="#524922"/>
+			<stop offset=".781" stop-color="#524922"/>
+			<stop offset=".785" stop-color="#514822"/>
+			<stop offset=".789" stop-color="#504722"/>
+			<stop offset=".793" stop-color="#4f4722"/>
+			<stop offset=".797" stop-color="#4e4622"/>
+			<stop offset=".801" stop-color="#4d4522"/>
+			<stop offset=".805" stop-color="#4c4523"/>
+			<stop offset=".809" stop-color="#4b4423"/>
+			<stop offset=".813" stop-color="#4b4423"/>
+			<stop offset=".816" stop-color="#4a4323"/>
+			<stop offset=".82" stop-color="#494223"/>
+			<stop offset=".824" stop-color="#484223"/>
+			<stop offset=".828" stop-color="#474123"/>
+			<stop offset=".832" stop-color="#464023"/>
+			<stop offset=".836" stop-color="#454024"/>
+			<stop offset=".84" stop-color="#453f24"/>
+			<stop offset=".844" stop-color="#443e24"/>
+			<stop offset=".848" stop-color="#433e24"/>
+			<stop offset=".852" stop-color="#423d24"/>
+			<stop offset=".855" stop-color="#413d24"/>
+			<stop offset=".859" stop-color="#403c24"/>
+			<stop offset=".863" stop-color="#3f3b25"/>
+			<stop offset=".867" stop-color="#3e3b25"/>
+			<stop offset=".871" stop-color="#3e3a25"/>
+			<stop offset=".875" stop-color="#3d3925"/>
+			<stop offset=".879" stop-color="#3c3925"/>
+			<stop offset=".883" stop-color="#3b3825"/>
+			<stop offset=".887" stop-color="#3a3725"/>
+			<stop offset=".891" stop-color="#393725"/>
+			<stop offset=".895" stop-color="#383626"/>
+			<stop offset=".898" stop-color="#383626"/>
+			<stop offset=".902" stop-color="#373526"/>
+			<stop offset=".906" stop-color="#363426"/>
+			<stop offset=".91" stop-color="#353426"/>
+			<stop offset=".914" stop-color="#343326"/>
+			<stop offset=".918" stop-color="#333226"/>
+			<stop offset=".922" stop-color="#323226"/>
+			<stop offset=".926" stop-color="#313127"/>
+			<stop offset=".93" stop-color="#313027"/>
+			<stop offset=".934" stop-color="#303027"/>
+			<stop offset=".938" stop-color="#2f2f27"/>
+			<stop offset=".941" stop-color="#2e2f27"/>
+			<stop offset=".945" stop-color="#2d2e27"/>
+			<stop offset=".949" stop-color="#2c2d27"/>
+			<stop offset=".953" stop-color="#2b2d27"/>
+			<stop offset=".957" stop-color="#2a2c28"/>
+			<stop offset=".961" stop-color="#2a2b28"/>
+			<stop offset=".965" stop-color="#292b28"/>
+			<stop offset=".969" stop-color="#282a28"/>
+			<stop offset=".973" stop-color="#272928"/>
+			<stop offset=".977" stop-color="#262928"/>
+			<stop offset=".98" stop-color="#252828"/>
+			<stop offset=".984" stop-color="#242829"/>
+			<stop offset=".988" stop-color="#242729"/>
+			<stop offset=".992" stop-color="#232629"/>
+			<stop offset=".996" stop-color="#222629"/>
+			<stop offset="1" stop-color="#212529"/>
+		</linearGradient>
+	</defs>
+	<style>
+		.s0 { fill: url(#g1) } 
+		.s1 { fill: #ffffff } 
+	</style>
+	<g id="Clip-Path" clip-path="url(#cp1)">
+		<g id="Layer">
+			<g id="Clip-Path" clip-path="url(#cp2)">
+				<g id="Layer">
+					<path id="Layer" class="s0" d="m207.4 59.6v-56.2h-197.8v56.2z"/>
+				</g>
+			</g>
+		</g>
+	</g>
+	<g id="Layer">
+		<g id="Layer">
+			<g id="Layer">
+				<path id="Layer" class="s1" d="m34.3 45.7h2.3c1 0 1.4-0.3 1.4-1.3v-22.4h6.9c1.1 0 1.4-0.3 1.4-1.3v-2c0-1-0.3-1.3-1.4-1.3h-18.9c-1 0-1.4 0.3-1.4 1.3v2c0 1 0.4 1.3 1.4 1.3h7v22.4c0 1 0.3 1.3 1.3 1.3z"/>
+			</g>
+		</g>
+	</g>
+	<g id="Layer">
+		<g id="Layer">
+			<g id="Layer">
+				<path id="Layer" fill-rule="evenodd" class="s1" d="m48.7 39.9c0-4.8 2.6-6.4 9-6.4 1.6 0 3.2 0.1 3.9 0.2v-1.2c0-2.5-1-4-4-4-2 0-3.4 0.7-4.2 1.9-0.6 0.9-0.8 1-1.7 0.6l-1.7-0.6c-0.8-0.4-1.1-0.9-0.6-1.8 1.4-2.6 4.1-4.2 8.3-4.2 6.5 0 8.5 3.5 8.5 8.3v10.3c0 1.4-0.3 1.8-1.4 2.3-1.5 0.6-4 1.1-7.2 1.1-7.1 0-8.9-2.4-8.9-6.5zm12.4 2.3c0.3-0.1 0.5-0.2 0.5-0.6v-4.2c-0.8-0.1-2.8-0.2-4.4-0.2-3 0-3.8 1-3.8 2.6 0 1.6 0.6 2.7 3.7 2.7 2.1 0 3.3-0.1 4-0.3z"/>
+			</g>
+		</g>
+	</g>
+	<g id="Layer">
+		<g id="Layer">
+			<g id="Layer">
+				<path id="Layer" class="s1" d="m79 46.4c5.7 0 8.7-2.8 8.7-6.7 0-4.9-3.3-6-8.1-6.5-3.1-0.3-4.7-0.6-4.7-2.5 0-1.4 1.1-2.1 3.7-2.1 2.6 0 3.7 0.9 4.4 2.1 0.5 0.8 0.7 0.9 1.7 0.5l1.7-0.7c0.9-0.4 1.2-0.9 0.7-1.8-1.3-2.6-3.9-4.3-8.5-4.3-5.6 0-8.3 2.7-8.3 6.5 0 5.2 4.1 6 8.1 6.4 3.2 0.3 4.8 0.7 4.8 2.6q0 2.3-4.3 2.3c-2.4 0-3.9-0.6-4.5-2.2-0.4-0.9-0.8-1-1.6-0.7l-1.8 0.5c-0.9 0.3-1.2 0.9-0.8 1.7 1.2 3.1 4.2 4.9 8.8 4.9z"/>
+			</g>
+		</g>
+	</g>
+	<g id="Layer">
+		<g id="Layer">
+			<g id="Layer">
+				<path id="Layer" class="s1" d="m93.1 45.7h2.1c1 0 1.3-0.3 1.3-1.2v-7.1h2.4c1.6 0 2.5 0.5 3.1 1.9l2.5 5.3c0.5 1 0.8 1.1 2.2 1.1h2c1.2 0 1.3-0.3 0.8-1.4l-3.6-7c-0.7-1.7-1.6-2.7-2.8-3.4l6-7.4c0.7-0.9 0.4-1.5-0.8-1.5h-1.9c-1.4 0-1.8 0-2.5 1l-5.4 7h-2v-15.6c0-0.9-0.3-1.2-1.3-1.2h-2.1c-1 0-1.3 0.3-1.3 1.2v27.1c0 0.9 0.3 1.2 1.3 1.2z"/>
+			</g>
+		</g>
+	</g>
+	<g id="Layer">
+		<g id="Layer">
+			<g id="Layer">
+				<path id="Layer" class="s1" d="m134 17.4h-16c-1 0-1.4 0.3-1.6 1.3l-4.5 25.7c-0.2 1 0.1 1.3 1.1 1.3h2.3c1 0 1.5-0.3 1.6-1.3l1.9-10.3h10.2c1.1 0 1.5-0.4 1.6-1.4l0.4-2c0.2-1-0.1-1.3-1.1-1.3h-10.3l1.3-7.4h12.2c1.1 0 1.5-0.3 1.6-1.3l0.4-2c0.2-1-0.1-1.3-1.1-1.3z"/>
+			</g>
+		</g>
+	</g>
+	<g id="Layer">
+		<g id="Layer">
+			<g id="Layer">
+				<path id="Layer" class="s1" d="m139.4 44.5l4.8-27.1c0.1-0.9-0.1-1.2-1-1.2h-2.2c-0.9 0-1.3 0.3-1.5 1.2l-4.7 27.1c-0.2 0.9 0 1.2 1 1.2h2.1c0.9 0 1.3-0.3 1.5-1.2z"/>
+			</g>
+		</g>
+	</g>
+	<g id="Layer">
+		<g id="Layer">
+			<g id="Layer">
+				<path id="Layer" fill-rule="evenodd" class="s1" d="m156.7 24.4c6 0 8.7 3.3 7.9 8.3l-1.1 5.9c-0.9 5-4.5 7.8-10.5 7.8-5.9 0-8.7-3.4-7.8-8.4l1-5.7c0.8-4.9 4.6-7.9 10.5-7.9zm-0.7 4.2c-2.9 0-4.7 1.4-5.2 3.8l-1 5.8c-0.4 2.4 0.9 3.9 3.8 3.9 3 0 4.9-1.4 5.3-3.7l1.1-6c0.4-2.4-1-3.8-4-3.8z"/>
+			</g>
+		</g>
+	</g>
+	<g id="Layer">
+		<g id="Layer">
+			<g id="Layer">
+				<path id="Layer" class="s1" d="m195.6 25h-1.6c-1.4 0-2 0.2-2.4 1.3l-3.8 8.9c-0.9 2.3-1.4 4.7-1.5 4.9h-0.2c0-0.2 0.2-2.9 0-4.9l-1.2-8.8c-0.1-1-0.3-1.2-1.8-1.2h-0.8c-1.5 0-1.8 0.2-2.3 1.2l-4.2 8.8c-0.8 1.9-1.6 4.7-1.7 4.9h-0.2c0-0.2 0.3-3.1 0.2-4.9l-0.7-8.9c0-1.1-0.5-1.3-2-1.3h-1.4c-1.2 0-1.4 0.3-1.3 1.5l2.1 18.2c0.1 0.9 0.6 1.1 1.5 1.1h1.3c1 0 1.5-0.2 1.9-1.1l4.7-10.3c0.9-1.9 1.4-3.9 1.5-4.1h0.2c0 0.2-0.2 2.2 0 4.1l1.1 10.3c0.1 0.9 0.6 1.1 1.5 1.1h1.6c0.9 0 1.5-0.2 1.9-1.1l8.3-18.2c0.5-1.2 0.5-1.5-0.7-1.5z"/>
+			</g>
+		</g>
+	</g>
+	<g id="Layer">
+		<g id="Layer">
+			<g id="Layer">
+				<path id="Layer" fill-rule="evenodd" class="s1" d="m137.7 65.8v-4.3h1.9q0.4 0 0.6 0.1 0.3 0.1 0.4 0.4 0.2 0.2 0.2 0.5 0 0.3-0.2 0.5-0.1 0.2-0.3 0.4 0.4 0.1 0.6 0.4 0.2 0.3 0.2 0.7 0 0.6-0.4 0.9-0.4 0.4-1.1 0.4zm1.7-2.6q0.6 0 0.6-0.5 0-0.3-0.2-0.4-0.1-0.2-0.4-0.2h-0.8v1.1zm0.1 1.9q0.7 0 0.7-0.6 0-0.7-0.7-0.7h-0.9v1.3z"/>
+			</g>
+		</g>
+		<g id="Layer">
+			<g id="Layer">
+				<path id="Layer" class="s1" d="m142.1 67.2q-0.2-0.1-0.4-0.1-0.2 0-0.3-0.1l0.2-0.6q0.1 0 0.2 0 0.1 0 0.2 0 0.2 0 0.3 0 0.2-0.1 0.3-0.2 0.1-0.1 0.1-0.3l-1.3-3.4h0.9l0.8 2.3h0.1l0.7-2.3h0.9l-1.3 3.5q-0.2 0.4-0.4 0.7-0.2 0.2-0.4 0.3-0.3 0.1-0.6 0.2z"/>
+			</g>
+		</g>
+		<g id="Layer">
+			<g id="Layer">
+			</g>
+		</g>
+		<g id="Layer">
+			<g id="Layer">
+				<path id="Layer" class="s1" d="m147.7 61.5v3.6h1.9v0.7h-2.8v-4.3z"/>
+			</g>
+		</g>
+		<g id="Layer">
+			<g id="Layer">
+				<path id="Layer" class="s1" d="m150.6 62.2q-0.2 0-0.4-0.2-0.1-0.1-0.1-0.3 0-0.2 0.1-0.4 0.2-0.1 0.4-0.1 0.1 0 0.2 0.1 0.2 0 0.2 0.1 0.1 0.1 0.1 0.3 0 0.1-0.1 0.2 0 0.1-0.2 0.2-0.1 0.1-0.2 0.1zm-0.4 3.6v-3.3h0.8v3.3z"/>
+			</g>
+		</g>
+		<g id="Layer">
+			<g id="Layer">
+				<path id="Layer" fill-rule="evenodd" class="s1" d="m153.3 65.8q-0.4 0-0.8-0.1-0.4-0.3-0.6-0.6-0.1-0.4-0.1-0.9 0-0.6 0.1-0.9 0.2-0.4 0.6-0.6 0.4-0.2 0.8-0.2 0.5 0 0.9 0.2 0.3 0.2 0.5 0.6 0.2 0.3 0.2 0.9 0 0.5-0.2 0.9-0.2 0.3-0.5 0.6-0.4 0.1-0.9 0.1zm0-0.6q0.8 0 0.8-1 0-0.5-0.2-0.8-0.2-0.2-0.6-0.2-0.7 0-0.7 1 0 1 0.7 1z"/>
+			</g>
+		</g>
+		<g id="Layer">
+			<g id="Layer">
+				<path id="Layer" class="s1" d="m156.1 65.8h-0.8l0.9-1.7-0.9-1.6h0.9l0.5 1.1h0.1l0.6-1.1h0.8l-0.8 1.6 0.9 1.7h-0.9l-0.6-1.2h-0.1z"/>
+			</g>
+		</g>
+		<g id="Layer">
+			<g id="Layer">
+			</g>
+		</g>
+		<g id="Layer">
+			<g id="Layer">
+				<path id="Layer" class="s1" d="m160.3 65.8v-2.6h-0.5v-0.7h0.5q0-0.2 0-0.3 0-0.3 0.1-0.6 0.1-0.2 0.4-0.3 0.3-0.1 0.6-0.1 0.6 0 0.8 0.2l-0.2 0.6q-0.2-0.1-0.5-0.1-0.2 0-0.3 0.1-0.1 0.1-0.1 0.2 0 0.1 0 0.2 0 0.1 0 0.1h0.9v0.7h-0.9v2.6z"/>
+			</g>
+		</g>
+		<g id="Layer">
+			<g id="Layer">
+				<path id="Layer" fill-rule="evenodd" class="s1" d="m163.9 65.8q-0.4 0-0.8-0.1-0.3-0.3-0.5-0.6-0.2-0.4-0.2-0.9 0-0.6 0.2-0.9 0.2-0.4 0.5-0.6 0.4-0.2 0.8-0.2 0.5 0 0.9 0.2 0.3 0.2 0.5 0.6 0.2 0.3 0.2 0.9 0 0.5-0.2 0.9-0.2 0.3-0.5 0.6-0.4 0.1-0.9 0.1zm0-0.6q0.8 0 0.8-1 0-0.5-0.2-0.8-0.2-0.2-0.6-0.2-0.7 0-0.7 1 0 1 0.7 1z"/>
+			</g>
+		</g>
+		<g id="Layer">
+			<g id="Layer">
+				<path id="Layer" class="s1" d="m167.3 65.8q-0.5 0-0.8-0.3-0.3-0.3-0.3-0.8v-2.2h0.9v2.1q0 0.3 0.1 0.4 0.1 0.2 0.4 0.2 0.3 0 0.5-0.3 0.2-0.2 0.2-0.7v-1.7h0.8v3.3h-0.8v-0.5q-0.2 0.3-0.4 0.4-0.2 0.1-0.6 0.1z"/>
+			</g>
+		</g>
+		<g id="Layer">
+			<g id="Layer">
+				<path id="Layer" class="s1" d="m170 65.8v-3.3h0.8v0.5h0.1q0.3-0.5 0.9-0.5 0.6 0 0.9 0.3 0.2 0.3 0.2 0.9v2.1h-0.8v-2q0-0.4-0.1-0.5-0.1-0.1-0.4-0.1-0.4 0-0.6 0.2-0.2 0.2-0.2 0.7v1.7z"/>
+			</g>
+		</g>
+		<g id="Layer">
+			<g id="Layer">
+				<path id="Layer" fill-rule="evenodd" class="s1" d="m174.9 65.8q-0.3 0-0.6-0.1-0.3-0.2-0.5-0.6-0.2-0.4-0.2-0.9 0-0.6 0.2-1 0.2-0.3 0.5-0.5 0.3-0.2 0.7-0.2 0.3 0 0.5 0.1 0.2 0.1 0.4 0.3v-1.7h0.9v4.6h-0.9v-0.4-0.1q-0.1 0.3-0.4 0.4-0.2 0.1-0.6 0.1zm0.3-0.6q0.4 0 0.6-0.3 0.2-0.2 0.2-0.7 0-0.5-0.2-0.8-0.2-0.2-0.6-0.2-0.4 0-0.5 0.2-0.2 0.3-0.2 0.8 0 0.5 0.2 0.7 0.1 0.3 0.5 0.3z"/>
+			</g>
+		</g>
+		<g id="Layer">
+			<g id="Layer">
+				<path id="Layer" fill-rule="evenodd" class="s1" d="m178.5 65.8q-0.3 0-0.6-0.1-0.2-0.1-0.3-0.3-0.1-0.2-0.1-0.5 0-0.3 0.1-0.5 0.1-0.2 0.4-0.3 0.2-0.2 0.6-0.2 0.3-0.1 0.5-0.1 0.1-0.1 0.2-0.2 0 0 0-0.2 0-0.1-0.1-0.2-0.1-0.1-0.3-0.1-0.3 0-0.5 0.2-0.3 0.1-0.5 0.3l-0.4-0.5q0.3-0.3 0.6-0.5 0.4-0.1 0.8-0.1 0.7 0 0.9 0.3 0.3 0.2 0.3 0.7v1.4q0 0.3 0.2 0.3 0.1 0 0.2-0.1l0.1 0.6q-0.1 0-0.2 0.1-0.1 0-0.3 0-0.3 0-0.4-0.1-0.2-0.1-0.3-0.4-0.3 0.5-0.9 0.5zm0.2-0.6q0.3 0 0.5-0.2 0.2-0.1 0.2-0.5v-0.3h-0.1q-0.1 0-0.2 0.1-0.1 0-0.3 0.1-0.3 0-0.4 0.1-0.1 0.1-0.1 0.3 0 0.2 0.1 0.3 0.1 0.1 0.3 0.1z"/>
+			</g>
+		</g>
+		<g id="Layer">
+			<g id="Layer">
+				<path id="Layer" class="s1" d="m182.9 65l0.2 0.6q-0.2 0.1-0.4 0.2-0.2 0-0.4 0-0.5 0-0.8-0.2-0.3-0.3-0.3-0.9v-1.5h-0.5v-0.7h0.5v-0.6l0.8-0.1v0.7h0.9v0.7h-0.9v1.5q0 0.2 0.1 0.3 0.1 0.1 0.3 0.1 0.2 0 0.4-0.1z"/>
+			</g>
+		</g>
+		<g id="Layer">
+			<g id="Layer">
+				<path id="Layer" class="s1" d="m184 62.2q-0.2 0-0.3-0.2-0.2-0.1-0.2-0.3 0-0.2 0.2-0.4 0.1-0.1 0.3-0.1 0.2 0 0.3 0.1 0.1 0 0.2 0.1 0 0.1 0 0.3 0 0.1 0 0.2-0.1 0.1-0.2 0.2-0.1 0.1-0.3 0.1zm-0.4 3.6v-3.3h0.8v3.3z"/>
+			</g>
+		</g>
+		<g id="Layer">
+			<g id="Layer">
+				<path id="Layer" fill-rule="evenodd" class="s1" d="m186.8 65.8q-0.5 0-0.9-0.1-0.3-0.3-0.5-0.6-0.2-0.4-0.2-0.9 0-0.6 0.2-0.9 0.2-0.4 0.5-0.6 0.4-0.2 0.9-0.2 0.4 0 0.8 0.2 0.4 0.2 0.5 0.6 0.3 0.3 0.3 0.9 0 0.5-0.3 0.9-0.1 0.3-0.5 0.6-0.4 0.1-0.8 0.1zm0-0.6q0.7 0 0.7-1 0-0.5-0.2-0.8-0.2-0.2-0.5-0.2-0.8 0-0.8 1 0 1 0.8 1z"/>
+			</g>
+		</g>
+		<g id="Layer">
+			<g id="Layer">
+				<path id="Layer" class="s1" d="m189.1 65.8v-3.3h0.8v0.5h0.1q0.2-0.5 0.9-0.5 0.6 0 0.8 0.3 0.3 0.3 0.3 0.9v2.1h-0.8v-2q0-0.4-0.1-0.5-0.2-0.1-0.4-0.1-0.4 0-0.6 0.2-0.2 0.2-0.2 0.7v1.7z"/>
+			</g>
+		</g>
+	</g>
+</svg>
