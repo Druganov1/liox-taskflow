@@ -25,12 +25,13 @@ class Login extends Component
             'password' => $this->password,
         ];
 
-
         if (Auth::attempt($credentials)) {
             return redirect('/');
         } else {
             // if unsuccessful, show error message
             $this->logintext = 'Invalid email or password';
         }
+
+
     }
 }

@@ -1,18 +1,18 @@
 <?php
 
 use App\Http\Controllers\Auth\ProviderController;
+use App\Livewire\Auth\Login;
 use Illuminate\Support\Facades\Route;
 use Laravel\Socialite\Contracts\Provider;
 use Laravel\Socialite\Facades\Socialite;
 use Illuminate\Support\Facades\Auth;
+use App\Livewire\Auth\Dashboard as AuthDashboard;
 
 
 
 
 
-Route::get('/login', function () {
-    return view('auth.login');
-})->name('login');
+Route::get('/login',Login::class)->name('login');
 
 Route::get('/', function () {
     if (Auth::check()) {
@@ -40,7 +40,8 @@ Route::post('/logout', [App\Http\Controllers\Auth\LoginController::class, 'logou
 
 Route::middleware(['auth'])->group(function () {
 
-    Route::get('/dashboard', function () {
-        return view('auth/users/dashboard');
-    })->name('dashboard');
+    // get home::class from
+
+
+    Route::get('/dashboard',AuthDashboard\home::class)->name('dashboard');
 });

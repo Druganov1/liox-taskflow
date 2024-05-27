@@ -1,61 +1,21 @@
 <div>
-    <style>
-        html,
-        body {
-            height: 100%;
-        }
 
-        body {
-            display: flex;
-            align-items: center;
-            padding-top: 40px;
-            padding-bottom: 40px;
-            background-color: #f5f5f5;
-        }
-
-        .form-signin {
-            width: 100%;
-            max-width: 330px;
-            padding: 15px;
-            margin: auto;
-        }
-
-        .form-signin .checkbox {
-            font-weight: 400;
-        }
-
-        .form-signin .form-floating:focus-within {
-            z-index: 2;
-        }
-
-        .form-signin input[type="email"] {
-            margin-bottom: -1px;
-            border-bottom-right-radius: 0;
-            border-bottom-left-radius: 0;
-        }
-
-        .form-signin input[type="password"] {
-            margin-bottom: 10px;
-            border-top-left-radius: 0;
-            border-top-right-radius: 0;
-        }
-    </style>
-    <div class="card mx-auto mt-5" style="max-width: 400px;">
-        <div class="card-body">
-            <main class="form-signin">
-                <img class="mb-4" src="{{ URL('images/TaskFlow.svg') }}" alt="Logo" width="100%" height="100%">
-                <div class="text-center">
-                    <h1 class="h3 mb-3 fw-normal">Inloggen</h1>
-                    <a class="btn btn-dark" href="/authenticate/google/redirect">
-                        <img src="https://img.icons8.com/color/16/000000/google-logo.png">
-                        Inloggen met Google
-                    </a>
-                </div>
-
-                <p class="text-center mt-5 mb-3 text-muted">&copy; {{ \Carbon\Carbon::now()->format('Y') }} Stichting
-                    Liox</p>
-            </main>
+    <div class="flex items-center justify-center min-h-screen bg-gray-100">
+        <div class="w-full max-w-sm p-4 bg-white rounded-lg shadow-md">
+            <div class="text-center">
+                <img class="mx-auto mb-4" src="{{ URL('images/TaskFlow.svg') }}" alt="Logo">
+                <h1 class="mb-3 text-2xl font-normal text-black">Inloggen</h1>
+                <a class="inline-flex items-center px-4 py-2 text-white bg-black rounded"
+                    href="/authenticate/google/redirect">
+                    <img class="mr-2" src="https://img.icons8.com/color/16/000000/google-logo.png" alt="Google logo">
+                    Inloggen met Google
+                </a>
+            </div>
+            <p class="mt-5 mb-3 text-center text-gray-500">&copy; {{ \Carbon\Carbon::now()->format('Y') }} Stichting
+                Liox</p>
         </div>
     </div>
+
+
 
 </div>
