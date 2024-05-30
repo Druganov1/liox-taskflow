@@ -72,7 +72,6 @@
             </button>
         </div>
         <!-- SIDEBAR HEADER -->
-
         <div class="flex flex-col overflow-y-auto duration-300 ease-linear no-scrollbar">
             <!-- Sidebar Menu -->
             <nav class="px-4 py-4 mt-5 lg:mt-9 lg:px-6" x-data="{ selected: $persist('Dashboard') }">
@@ -80,14 +79,14 @@
                 <div>
                     <h3 class="mb-4 ml-4 text-sm font-medium text-bodydark2">MENU</h3>
 
+
                     <ul class="mb-6 flex flex-col gap-1.5">
                         <!-- Menu Item Dashboard -->
                         <li>
                             <a class="group relative flex items-center gap-2.5 rounded-sm px-4 py-2 font-medium text-bodydark1 duration-300 ease-in-out hover:bg-graydark dark:hover:bg-meta-4"
-                                href="#" @click.prevent="selected = (selected === 'Dashboard' ? '':'Dashboard')"
+                                wire:navigate href="{{ route('dashboard') }}"
                                 :class="{
-                                    'bg-graydark dark:bg-meta-4': (selected === 'Dashboard') || (page === 'ecommerce' ||
-                                        page === 'analytics' || page === 'stocks')
+                                    'bg-graydark dark:bg-meta-4': {{ request()->routeIs('dashboard') }}
                                 }">
                                 <svg class="fill-current" width="18" height="18" viewBox="0 0 18 18"
                                     fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -107,8 +106,24 @@
 
                                 Dashboard
 
+                            </a>
+
+                        </li>
+                        <!-- Menu Item Dashboard -->
+
+                        <!-- Menu Item Afdelingen -->
+                        <li>
+                            <a class="group relative flex items-center gap-2.5 rounded-sm px-4 py-2 font-medium text-bodydark1 duration-300 ease-in-out hover:bg-graydark dark:hover:bg-meta-4"
+                                href="#" @click.prevent="selected = (selected === 'Afdelingen' ? '':'Afdelingen')"
+                                :class="{
+                                    'bg-graydark dark:bg-meta-4': {{ request()->routeIs('tasks') }}
+                                }">
+                                <i class="fa-regular fa-buildings"></i>
+
+                                Afdelingen
+
                                 <svg class="absolute -translate-y-1/2 fill-current right-4 top-1/2"
-                                    :class="{ 'rotate-180': (selected === 'Dashboard') }" width="20" height="20"
+                                    :class="{ 'rotate-180': (selected === 'Afdelingen') }" width="20" height="20"
                                     viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                                     <path fill-rule="evenodd" clip-rule="evenodd"
                                         d="M4.41107 6.9107C4.73651 6.58527 5.26414 6.58527 5.58958 6.9107L10.0003 11.3214L14.4111 6.91071C14.7365 6.58527 15.2641 6.58527 15.5896 6.91071C15.915 7.23614 15.915 7.76378 15.5896 8.08922L10.5896 13.0892C10.2641 13.4147 9.73651 13.4147 9.41107 13.0892L4.41107 8.08922C4.08563 7.76378 4.08563 7.23614 4.41107 6.9107Z"
@@ -117,19 +132,92 @@
                             </a>
 
                             <!-- Dropdown Menu Start -->
-                            <div class="overflow-hidden transform translate"
-                                :class="(selected === 'Dashboard') ? 'block' : 'hidden'">
+                            <div class="overflow-hidden transform translate" x-cloak
+                                :class="(selected === 'Afdelingen') ? 'block' : 'hidden'">
                                 <ul class="mb-5.5 mt-4 flex flex-col gap-2.5 pl-6">
                                     <li>
                                         <a class="group relative flex items-center gap-2.5 rounded-md px-4 font-medium text-bodydark2 duration-300 ease-in-out hover:text-white"
-                                            href="index.html" :class="page === 'ecommerce' && '!text-white'">eCommerce
+                                            wire:navigate href="{{ route('tasks', ['department' => 'CRF']) }}"
+                                            :class="{{ request()->routeIs('tasks') && request()->route('department') == 'CRF' ? 'true' : 'false' }}
+                                                &&
+                                                '!text-white'">
+                                            <i class="fa-solid fa-book"></i>
+                                            CRF
                                         </a>
                                     </li>
+
+                                    <li>
+                                        <a class="group relative flex items-center gap-2.5 rounded-md px-4 font-medium text-bodydark2 duration-300 ease-in-out hover:text-white"
+                                            wire:navigate href="{{ route('tasks', ['department' => 'KAM']) }}"
+                                            :class="{{ request()->routeIs('tasks') && request()->route('department') == 'KAM' ? 'true' : 'false' }}
+                                                &&
+                                                '!text-white'">
+                                            <i class="fa-solid fa-suitcase"></i>
+                                            KAM
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="group relative flex items-center gap-2.5 rounded-md px-4 font-medium text-bodydark2 duration-300 ease-in-out hover:text-white"
+                                            wire:navigate href="{{ route('tasks', ['department' => 'HRM']) }}"
+                                            :class="{{ request()->routeIs('tasks') && request()->route('department') == 'HRM' ? 'true' : 'false' }}
+                                                &&
+                                                '!text-white'">
+                                            <i class="fa-solid fa-user"></i>
+                                            HRM
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="group relative flex items-center gap-2.5 rounded-md px-4 font-medium text-bodydark2 duration-300 ease-in-out hover:text-white"
+                                            wire:navigate href="{{ route('tasks', ['department' => 'ICT']) }}"
+                                            :class="{{ request()->routeIs('tasks') && request()->route('department') == 'ICT' ? 'true' : 'false' }}
+                                                &&
+                                                '!text-white'">
+                                            <i class="fa-solid fa-desktop"></i>
+
+                                            ICT
+                                        </a>
+                                    </li>
+
+                                    <li>
+                                        <a class="group relative flex items-center gap-2.5 rounded-md px-4 font-medium text-bodydark2 duration-300 ease-in-out hover:text-white"
+                                            wire:navigate href="{{ route('tasks', ['department' => 'DMS']) }}"
+                                            :class="{{ request()->routeIs('tasks') && request()->route('department') == 'DMS' ? 'true' : 'false' }}
+                                                &&
+                                                '!text-white'">
+                                            <i class="fa-solid fa-file-invoice"></i>
+                                            DMS
+                                        </a>
+                                    </li>
+
+                                    <li>
+                                        <a class="group relative flex items-center gap-2.5 rounded-md px-4 font-medium text-bodydark2 duration-300 ease-in-out hover:text-white"
+                                            wire:navigate href="{{ route('tasks', ['department' => 'MCD']) }}"
+                                            :class="{{ request()->routeIs('tasks') && request()->route('department') == 'MCD' ? 'true' : 'false' }}
+                                                &&
+                                                '!text-white'">
+                                            <i class="fa-solid fa-paintbrush"></i>
+                                            MCD
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="group relative flex items-center gap-2.5 rounded-md px-4 font-medium text-bodydark2 duration-300 ease-in-out hover:text-white"
+                                            wire:navigate href="{{ route('tasks', ['department' => 'TEN']) }}"
+                                            :class="{{ request()->routeIs('tasks') && request()->route('department') == 'TEN' ? 'true' : 'false' }}
+                                                &&
+                                                '!text-white'">
+                                            <i class="fa-solid fa-euro-sign"></i>
+                                            TEN
+                                        </a>
+                                    </li>
+
+
+
                                 </ul>
                             </div>
+
                             <!-- Dropdown Menu End -->
                         </li>
-                        <!-- Menu Item Dashboard -->
+                        <!-- Menu Item Afdelingen -->
 
                         <!-- Menu Item Calendar -->
                         <li>
@@ -169,64 +257,7 @@
                         </li>
                         <!-- Menu Item Profile -->
 
-                        <!-- Menu Item Forms -->
-                        <li>
-                            <a class="group relative flex items-center gap-2.5 rounded-sm px-4 py-2 font-medium text-bodydark1 duration-300 ease-in-out hover:bg-graydark dark:hover:bg-meta-4"
-                                href="#" @click.prevent="selected = (selected === 'Forms' ? '':'Forms')"
-                                :class="{
-                                    'bg-graydark dark:bg-meta-4': (selected === 'Forms') || (
-                                        page === 'formElements' ||
-                                        page === 'formLayout')
-                                }">
-                                <svg class="fill-current" width="18" height="18" viewBox="0 0 18 18"
-                                    fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path
-                                        d="M1.43425 7.5093H2.278C2.44675 7.5093 2.55925 7.3968 2.58737 7.31243L2.98112 6.32805H5.90612L6.27175 7.31243C6.328 7.48118 6.46862 7.5093 6.58112 7.5093H7.453C7.76237 7.48118 7.87487 7.25618 7.76237 7.03118L5.428 1.4343C5.37175 1.26555 5.3155 1.23743 5.14675 1.23743H3.88112C3.76862 1.23743 3.59987 1.29368 3.57175 1.4343L1.153 7.08743C1.0405 7.2843 1.20925 7.5093 1.43425 7.5093ZM4.47175 2.98118L5.3155 5.17493H3.59987L4.47175 2.98118Z"
-                                        fill="" />
-                                    <path
-                                        d="M10.1249 2.5031H16.8749C17.2124 2.5031 17.5218 2.22185 17.5218 1.85623C17.5218 1.4906 17.2405 1.20935 16.8749 1.20935H10.1249C9.7874 1.20935 9.47803 1.4906 9.47803 1.85623C9.47803 2.22185 9.75928 2.5031 10.1249 2.5031Z"
-                                        fill="" />
-                                    <path
-                                        d="M16.8749 6.21558H10.1249C9.7874 6.21558 9.47803 6.49683 9.47803 6.86245C9.47803 7.22808 9.75928 7.50933 10.1249 7.50933H16.8749C17.2124 7.50933 17.5218 7.22808 17.5218 6.86245C17.5218 6.49683 17.2124 6.21558 16.8749 6.21558Z"
-                                        fill="" />
-                                    <path
-                                        d="M16.875 11.1656H1.77187C1.43438 11.1656 1.125 11.4469 1.125 11.8125C1.125 12.1781 1.40625 12.4594 1.77187 12.4594H16.875C17.2125 12.4594 17.5219 12.1781 17.5219 11.8125C17.5219 11.4469 17.2125 11.1656 16.875 11.1656Z"
-                                        fill="" />
-                                    <path
-                                        d="M16.875 16.1156H1.77187C1.43438 16.1156 1.125 16.3969 1.125 16.7625C1.125 17.1281 1.40625 17.4094 1.77187 17.4094H16.875C17.2125 17.4094 17.5219 17.1281 17.5219 16.7625C17.5219 16.3969 17.2125 16.1156 16.875 16.1156Z"
-                                        fill="white" />
-                                </svg>
 
-                                Forms
-
-                                <svg class="absolute -translate-y-1/2 fill-current right-4 top-1/2"
-                                    :class="{ 'rotate-180': (selected === 'Forms') }" width="20" height="20"
-                                    viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path fill-rule="evenodd" clip-rule="evenodd"
-                                        d="M4.41107 6.9107C4.73651 6.58527 5.26414 6.58527 5.58958 6.9107L10.0003 11.3214L14.4111 6.91071C14.7365 6.58527 15.2641 6.58527 15.5896 6.91071C15.915 7.23614 15.915 7.76378 15.5896 8.08922L10.5896 13.0892C10.2641 13.4147 9.73651 13.4147 9.41107 13.0892L4.41107 8.08922C4.08563 7.76378 4.08563 7.23614 4.41107 6.9107Z"
-                                        fill="" />
-                                </svg>
-                            </a>
-
-                            <!-- Dropdown Menu Start -->
-                            <div class="overflow-hidden transform translate"
-                                :class="(selected === 'Forms') ? 'block' : 'hidden'">
-                                <ul class="mb-5.5 mt-4 flex flex-col gap-2.5 pl-6">
-                                    <li>
-                                        <a class="group relative flex items-center gap-2.5 rounded-md px-4 font-medium text-bodydark2 duration-300 ease-in-out hover:text-white"
-                                            href="form-elements.html"
-                                            :class="page === 'formElements' && '!text-white'">Form Elements</a>
-                                    </li>
-                                    <li>
-                                        <a class="group relative flex items-center gap-2.5 rounded-md px-4 font-medium text-bodydark2 duration-300 ease-in-out hover:text-white"
-                                            href="form-layout.html"
-                                            :class="page === 'formLayout' && '!text-white'">Form Layout</a>
-                                    </li>
-                                </ul>
-                            </div>
-                            <!-- Dropdown Menu End -->
-                        </li>
-                        <!-- Menu Item Forms -->
 
                         <!-- Menu Item Tables -->
                         <li>
@@ -257,7 +288,7 @@
                         <li>
                             <a class="group relative flex items-center gap-2.5 rounded-sm py-2 px-4 font-medium text-bodydark1 duration-300 ease-in-out hover:bg-graydark dark:hover:bg-meta-4"
                                 href="settings.html" @click="selected = (selected === 'Settings' ? '':'Settings')"
-                                :class="{ 'bg-graydark dark:bg-meta-4': (selected === 'Settings') && (page === 'settings') }"
+                                :class="{ 'bg-graydark dark:bg-meta-4': (selected === 'Settings') }"
                                 :class="page === 'settings' && 'bg-graydark'">
                                 <svg class="fill-current" width="18" height="19" viewBox="0 0 18 19"
                                     fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -293,7 +324,7 @@
                         <li>
                             <a class="group relative flex items-center gap-2.5 rounded-sm py-2 px-4 font-medium text-bodydark1 duration-300 ease-in-out hover:bg-graydark dark:hover:bg-meta-4"
                                 href="chart.html" @click="selected = (selected === 'Chart' ? '':'Chart')"
-                                :class="{ 'bg-graydark dark:bg-meta-4': (selected === 'Chart') && (page === 'Chart') }">
+                                :class="{ 'bg-graydark dark:bg-meta-4': (selected === 'Chart') }">
                                 <svg class="fill-current" width="18" height="19" viewBox="0 0 18 19"
                                     fill="none" xmlns="http://www.w3.org/2000/svg">
                                     <g clip-path="url(#clip0_130_9801)">
@@ -323,9 +354,7 @@
                                 href="#"
                                 @click.prevent="selected = (selected === 'UiElements' ? '':'UiElements')"
                                 :class="{
-                                    'bg-graydark dark:bg-meta-4': (selected === 'UiElements') || (
-                                        page === 'alerts' ||
-                                        page === 'buttons')
+                                    'bg-graydark dark:bg-meta-4': (selected === 'UiElements')
                                 }">
                                 <svg class="fill-current" width="18" height="19" viewBox="0 0 18 19"
                                     fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -443,7 +472,24 @@
                 </div>
             </nav>
             <!-- Sidebar Menu -->
+            @php
+                \Carbon\Carbon::setLocale('nl');
+                $now = \Carbon\Carbon::now('Europe/Amsterdam');
 
+                $currentDate = \Carbon\Carbon::now();
+                $weekNumber = $currentDate->weekOfYear;
+                // Format the date in Dutch
+                $formattedDate = $currentDate->translatedFormat('j F Y');
+            @endphp
+
+            <div
+                class="w-full px-4 py-6 mx-auto mb-10 text-center border rounded-sm max-w-60 border-strokedark bg-boxdark shadow-default">
+                <h3 class="mb-1 font-semibold text-white">Week {{ $weekNumber }}</h3>
+                <p class="text-xs ">{{ $formattedDate }}</p>
+                <p class="tex-xs" x-data x-timeout:1000="$el.innerText=moment().format('HH:mm:ss')">
+                </p>
+
+            </div>
         </div>
     </aside>
 

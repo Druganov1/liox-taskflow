@@ -7,6 +7,7 @@ use Laravel\Socialite\Contracts\Provider;
 use Laravel\Socialite\Facades\Socialite;
 use Illuminate\Support\Facades\Auth;
 use App\Livewire\Auth\Dashboard as AuthDashboard;
+use App\Livewire\Auth\Dashboard\Tasks;
 
 
 
@@ -40,8 +41,12 @@ Route::post('/logout', [App\Http\Controllers\Auth\LoginController::class, 'logou
 
 Route::middleware(['auth'])->group(function () {
 
-    // get home::class from
 
 
-    Route::get('/dashboard',AuthDashboard\home::class)->name('dashboard');
+    //  /dashboard group
+    Route::group(['prefix' => 'dashboard'], function () {
+        Route::get('/', AuthDashboard\home::class)->name('dashboard');
+        Route::get('/tasks/{department}', Tasks::class)->name('tasks');
+    });
+
 });
