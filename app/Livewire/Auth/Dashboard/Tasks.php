@@ -20,6 +20,10 @@ class Tasks extends Component
         9 => 'James',
         10 => 'Emma'
     ];
+
+    public $deadline = null;
+
+
     public $selectedEmployee = null;
 
     public function render()

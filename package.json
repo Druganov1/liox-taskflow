@@ -21,6 +21,8 @@
         "@victoryoalli/alpinejs-moment": "^1.0.0",
         "@victoryoalli/alpinejs-timeout": "^1.0.0",
         "bootstrap": "^5.3.3",
+        "flatpickr": "^4.6.13",
+        "flowbite": "^2.3.0",
         "moment": "^2.30.1"
     }
 }
