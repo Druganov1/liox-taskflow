@@ -3,13 +3,17 @@
 namespace App\Livewire\Auth\Dashboard;
 
 use Livewire\Component;
+use Livewire\Attributes\Validate;
+use App\Models\Tasks as LioxTask;
+use Carbon\Carbon;
+
 
 class Tasks extends Component
 {
 
 
     public $employees = [
-        1 => 'Nawid Keshawarz',
+        5 => 'Nawid Keshawarz',
         25 => 'Alice',
         33 => 'Bobsss',
         44 => 'Emily',
@@ -21,10 +25,56 @@ class Tasks extends Component
         10 => 'Emma'
     ];
 
-    public $deadline = null;
+    #[Validate('required', message: 'Kies een deadline')]
+    #[Validate('date', message: 'Geen geldige datum')]
+    public $taskDeadline = null;
 
-
+    #[Validate('required', message: 'Selecteer een medewerker')]
     public $selectedEmployee = null;
+
+    #[Validate('required', message: 'Vul type taak in')]
+    #[Validate('string', message: 'Geen geldinge invoer')]
+    public $taskType = null;
+
+    #[Validate('required', message: 'Vul een beschrijving in')]
+    #[Validate('string', message: 'Geen geldinge invoer')]
+    public $taskDescription = null;
+
+    #[Validate('required', message: 'Kies een prioriteit')]
+    public $taskPriority = 0;
+
+
+    public function createTask(){
+
+    //validate the input
+    $this->validate();
+
+    //transform the date to the correct format
+    $taskDeadline = Carbon::createFromFormat('d-m-Y', $this->taskDeadline)->format('Y-m-d');
+
+    LioxTask::create([
+        'deadline' => $taskDeadline,
+        'assignee' => $this->selectedEmployee,
+        'type' => $this->taskType,
+        'description' => $this->taskDescription,
+        'priority' => $this->taskPriority,
+        'created_by' => auth()->user()->id
+    ]);
+
+
+    $this->taskDeadline = null;
+    $this->selectedEmployee = null;
+    $this->taskType = null;
+    $this->taskDescription = null;
+    $this->taskPriority = null;
+
+    }
+
+    public function clearError($field)
+{
+    $this->resetErrorBag($field);
+}
+
 
     public function render()
     {
