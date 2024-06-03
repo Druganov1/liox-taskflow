@@ -226,3 +226,12 @@ span.flatpickr-weekday,
     border-radius: 10px;
     background: #6d6d6d;
 }
+
+/* Override alignment and positioning */
+#laravel-notify .notify {
+    z-index: 999999999999 !important;
+
+    display: flex;
+    align-items: flex-start !important; /* Change from flex-end to flex-start */
+    justify-content: flex-start !important; /* Change from flex-end to flex-start */
+}

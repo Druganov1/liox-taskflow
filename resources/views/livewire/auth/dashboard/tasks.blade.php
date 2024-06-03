@@ -1,9 +1,10 @@
 <div>
     <div class="p-4 mx-auto max-w-screen-2xl md:p-6 2xl:p-10">
 
-        <div class="flex flex-col gap-3 mb-6 sm:flex-row sm:items-center sm:justify-between">
+        <div wire:ignore class="flex flex-col gap-3 mb-6 sm:flex-row sm:items-center sm:justify-between"
+            x-data="{ dept: $wire.entangle('dept') }">
             <h2 class="font-bold text-black text-title-md2 dark:text-white">
-                Taken {{ request()->route('department') }}
+                Taken <span x-text="dept"></span>
             </h2>
 
             <nav>
@@ -11,7 +12,7 @@
                     <li>
                         <a class="font-medium">Afdelingen /</a>
                     </li>
-                    <li class="font-medium text-primary">{{ request()->route('department') }}</li>
+                    <li class="font-medium text-primary" x-text="dept"></li>
                 </ol>
                 </ol>
             </nav>
@@ -21,38 +22,229 @@
 
 
 
+        <div class="mb-5 bg-white border rounded-lg border-stroke shadow-default dark:border-strokedark dark:bg-boxdark">
+            @if (!$existingRecords)
+                <div class="p-5 text-center">
+                    <p class="text-lg font-semibold text-gray-700 dark:text-gray-300">
+                        Er zijn nog geen taken in deze afdeling.
+                    </p>
+                </div>
+            @else
+                <div class="overflow-x-auto ">
+                    <div class="flex items-center justify-between px-4 py-5 bg-gray-50 dark:bg-gray-800">
+                        <!-- Search bar -->
+                        <div class="relative">
+                            <div class="absolute inset-y-0 flex items-center pointer-events-none start-0 ps-3">
+                                <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true"
+                                    xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
+                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                        stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z" />
+                                </svg>
+                            </div>
+                            <input type="search" id="default-search" wire:model.live.debounce.200ms="searchQuery"
+                                class="block p-4 ps-10 w-full rounded-lg border-[1.5px] border-stroke bg-transparent px-5 py-3 font-normal text-black outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-whiter dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-primary"
+                                placeholder="Zoeken..." required />
+
+                        </div>
+
+                        <div class="flex items-center">
+                            <label for="filter"
+                                class="mr-2 text-sm font-medium text-gray-700 dark:text-gray-300">Filter:</label>
+                            <select id="filter"
+                                class="p-1 font-normal text-black transition border-[1.5px] bg-transparent rounded-lg outline-none border-stroke focus:border-primary active:border-primary disabled:cursor-default disabled:bg-whiter dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-primary"
+                                wire:model.live='filter'>
+                                <option value="">Geen</option>
+                                <option value="expired">Deadline gepasseerd</option>
+                                <option value="unfinished">Nog niet af</option>
+                                <option value="finished">Afgerond</option>
+
+                            </select>
+                        </div>
 
 
-        <div class="relative mb-4 overflow-x-auto rounded-lg shadow-sm">
-            <table class="w-full text-sm text-left text-gray-500 rtl:text-right dark:text-gray-400">
-                <thead
-                    class="bg-[#F9FAFB] dark:bg-meta-4 text-xs uppercase text-gray-700 dark:bg-gray-700 dark:text-gray-400">
-                    <tr>
-                        <th scope="col" class="px-6 py-3">Taak</th>
-                        <th scope="col" class="px-6 py-3">Verantwoordelijke</th>
-                        <th scope="col" class="px-6 py-3">Afdeling</th>
-                        <th scope="col" class="px-6 py-3">Status</th>
-                    </tr>
-                </thead>
-                <tbody class="bg-white dark:bg-boxdark">
-                    <tr class="border-b border-[#EEEEEE] dark:border-strokedark last:border-b-0"
-                        x-data="{ open: false }">
-                        <th scope="row"
-                            class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white">
-                            Apple MacBook Pro 17"
-                        </th>
-                        <td class="px-6 py-4">Silver</td>
-                        <td class="px-6 py-4">Laptop</td>
-                        <td class="px-6 py-4">$2999</td>
+                    </div>
 
-                    </tr>
+                    <table class="w-full text-sm text-left text-gray-500 rtl:text-right dark:text-gray-400">
+                        <thead
+                            class="text-gray-700 dark:text-gray-400 border-b border-[#EEEEEE] dark:border-strokedark">
+                            <tr>
+                                <th scope="col" class="px-6 py-3">Taak</th>
+                                <th scope="col" class="px-6 py-3">Verantwoordelijke</th>
+                                <th scope="col" class="px-6 py-3">Beschrijving</th>
+                                <th scope="col" class="px-6 py-3">Prioriteit</th>
+
+                                <th scope="col" class="px-6 py-3">Afgerond</th>
+                                <th scope="col" class="px-6 py-3">Deadline</th>
+
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white dark:bg-boxdark">
 
 
-                    <!-- Add more rows with hardcoded data and Alpine.js directives as needed -->
-                </tbody>
-            </table>
+                            @foreach ($tasks as $task)
+                                <tr class="border-b border-[#EEEEEE] dark:border-strokedark" x-data="{ open: false }"
+                                    wire:key='{{ $task->id }}'>
+                                    <th scope="row"
+                                        class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white">
+                                        {{ $task->type }}</th>
+                                    <td class="px-6 py-4">{{ $task->assigned_to->name }}</td>
+                                    <td class="px-6 py-4">{{ $task->description }}</td>
+                                    <td class="px-6 py-4">
+                                        <span
+                                            class="inline-flex items-center px-2.5 py-1.5 text-xs font-medium rounded-full
+                                        @if ($task->priority == 0) bg-green-600 text-green-600 border border-green-800 @elseif ($task->priority == 1) bg-orange-600 text-orange-600  border border-orange-800 @else bg-red-600 text-red-600  border border-red-700 @endif
+                                        bg-opacity-10 text-opacity-90">
+                                            @if ($task->priority == 0)
+                                                Normaal ✔️
+                                            @elseif ($task->priority == 1)
+                                                Middel ⚠️
+                                            @else
+                                                Hoog 🚨
+                                            @endif
+                                        </span>
 
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <div x-data="{
+                                            isTooltipVisible: false,
+                                            tooltipArrow: true,
+                                            tooltipPosition: 'top',
+                                        }" x-init="$refs.content.addEventListener('mouseenter', () => { isTooltipVisible = true; });
+                                        $refs.content.addEventListener('mouseleave', () => { isTooltipVisible = false; });"
+                                            class="relative inline-block">
+
+                                            <div x-ref="tooltip" x-show="isTooltipVisible"
+                                                :class="{
+                                                    'top-0 left-1/2 -translate-x-1/2 -mt-0.5 -translate-y-full': tooltipPosition ==
+                                                        'top',
+                                                    'top-1/2 -translate-y-1/2 -ml-0.5 left-0 -translate-x-full': tooltipPosition ==
+                                                        'left',
+                                                    'bottom-0 left-1/2 -translate-x-1/2 -mb-0.5 translate-y-full': tooltipPosition ==
+                                                        'bottom',
+                                                    'top-1/2 -translate-y-1/2 -mr-0.5 right-0 translate-x-full': tooltipPosition ==
+                                                        'right'
+                                                }"
+                                                class="absolute w-auto text-sm" x-cloak>
+                                                <div x-show="isTooltipVisible" x-transition
+                                                    class="relative px-2 py-1 text-white bg-black rounded bg-opacity-90">
+                                                    <p class="flex-shrink-0 block text-xs whitespace-nowrap">
+                                                        {{ !$task->completed && \Carbon\Carbon::now()->gt($task->deadline)
+                                                            ? 'Deadline gepasseerd'
+                                                            : ($task->completed
+                                                                ? 'Taak is afgerond op ' .
+                                                                    \Carbon\Carbon::parse($task->completed_at)->locale('nl_NL')->isoFormat('LL') .
+                                                                    ' om ' .
+                                                                    \Carbon\Carbon::parse($task->completed_at)->locale('nl_NL')->isoFormat('HH:mm')
+                                                                : 'Taak is nog niet afgerond') }}
+                                                    </p>
+                                                    <div x-ref="tooltipArrow" x-show="tooltipArrow"
+                                                        :class="{
+                                                            'bottom-0 -translate-x-1/2 left-1/2 w-2.5 translate-y-full': tooltipPosition ==
+                                                                'top',
+                                                            'right-0 -translate-y-1/2 top-1/2 h-2.5 -mt-px translate-x-full': tooltipPosition ==
+                                                                'left',
+                                                            'top-0 -translate-x-1/2 left-1/2 w-2.5 -translate-y-full': tooltipPosition ==
+                                                                'bottom',
+                                                            'left-0 -translate-y-1/2 top-1/2 h-2.5 -mt-px -translate-x-full': tooltipPosition ==
+                                                                'right'
+                                                        }"
+                                                        class="absolute inline-flex items-center justify-center overflow-hidden">
+                                                        <div :class="{
+                                                            'origin-top-left -rotate-45': tooltipPosition ==
+                                                                'top',
+                                                            'origin-top-left rotate-45': tooltipPosition ==
+                                                                'left',
+                                                            'origin-bottom-left rotate-45': tooltipPosition ==
+                                                                'bottom',
+                                                            'origin-top-right -rotate-45': tooltipPosition ==
+                                                                'right'
+                                                        }"
+                                                            class="w-1.5 h-1.5 transform bg-black bg-opacity-90"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <span x-ref="content"
+                                                class="inline-flex overflow-hidden text-xs font-medium
+                                        @if (!$task->completed && \Carbon\Carbon::now()->gt($task->deadline)) text-red-600 border border-red-600 dark:border-red-500 dark:bg-slate-900 dark:text-red-500 @elseif (!$task->completed) text-orange-600 border border-orange-600 dark:border-orange-500 dark:bg-slate-900 dark:text-orange-500 @else text-green-600 border border-green-600 dark:border-green-500 dark:bg-slate-900 dark:text-green-500 @endif
+                                        bg-white w-fit rounded-xl"
+                                                @mouseenter="isTooltipVisible = true"
+                                                @mouseleave="isTooltipVisible = false"
+                                                x-bind:aria-describedby="isTooltipVisible ? 'tooltipExample' : null">
+                                                <span
+                                                    class="flex items-center gap-1 px-2 py-1
+                                            @if (!$task->completed && \Carbon\Carbon::now()->gt($task->deadline)) bg-red-600/10 dark:bg-red-500/10 @elseif (!$task->completed) bg-orange-600/10 dark:bg-orange-500/10 @else bg-green-600/10 dark:bg-green-500/10 @endif">
+                                                    @if (!$task->completed)
+                                                        @if (\Carbon\Carbon::now()->gt($task->deadline))
+                                                            <i class="text-base text-red-600 fa-solid fa-xmark"></i>
+                                                            ⌛
+                                                        @else
+                                                            <i class="text-base text-orange-600 fa-solid fa-xmark"></i>
+                                                        @endif
+                                                    @else
+                                                        <i class="text-base text-green-600 fa-solid fa-check"></i>
+                                                    @endif
+                                                </span>
+                                            </span>
+
+                                        </div>
+
+
+
+
+
+
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        {{ \Carbon\Carbon::parse($task->deadline)->locale('nl_NL')->isoFormat('LL') }}
+                                    </td>
+
+                                </tr>
+                            @endforeach
+                            <!-- Add more rows as needed -->
+                        </tbody>
+                    </table>
+                    <div
+                        class="flex flex-col justify-between px-4 py-3 text-xs font-semibold tracking-wide text-gray-500 bg-gray-50 dark:bg-gray-800">
+                        <!-- Per page dropdown on the top -->
+                        <div class="flex items-center justify-between w-full mb-4">
+                            <div class="flex items-center space-x-1">
+                                <label for="per-page">Per pagina:</label>
+                                <select wire:model.live='perPage' id="per-page"
+                                    class="p-1 text-gray-900 bg-white border rounded border-stroke focus:border-primary active:border-primary dark:bg-gray-700 dark:text-gray-400 dark:border-form-strokedark dark:bg-form-input">
+                                    <option value="5">5</option>
+                                    <option value="10">10</option>
+                                    <option value="20">20</option>
+                                    <option value="50">50</option>
+                                </select>
+                            </div>
+                            <!-- Pagination on the right -->
+
+                        </div>
+
+                        <!-- Showing X results below -->
+                        <div class="flex items-center justify-between w-full">
+                            <div>
+                                Toont <span class="font-black">{{ $tasks->firstItem() ?? '0' }}</span> tot
+                                <span class="font-black">{{ $tasks->lastItem() ?? '0' }}</span> uit
+                                <span class="font-black">{{ $tasks->total() ?? '0' }}</span> resultaten
+                            </div>
+                            <!-- Pagination on the right -->
+                            <div class="flex items-center space-x-2">
+                                {{ $tasks->links('livewire.addons.custom-pagination') }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            @endif
         </div>
+
+
+
+
+
+
 
 
         <div x-data="{ open: false }" class="relative">
@@ -72,8 +264,8 @@
 
             <div x-show="open" x-transition:enter="transition ease-out duration-300 transform"
                 x-transition:enter-start="translate-x-full" x-transition:enter-end="translate-x-0"
-                x-transition:leave="transition ease-in duration-300 transform" x-transition:leave-start="translate-x-0"
-                x-transition:leave-end="translate-x-full"
+                x-transition:leave="transition ease-in duration-300 transform"
+                x-transition:leave-start="translate-x-0" x-transition:leave-end="translate-x-full"
                 class="fixed inset-y-0 right-0 w-full overflow-auto bg-white shadow-lg dark:bg-boxdark z-999 md:w-1/2 lg:w-1/3 dark:bg-gray-800">
                 <div class="relative p-6">
                     <button type="button" @click="open = false"
@@ -87,19 +279,18 @@
 
 
                             <div class="mb-4">
-                                <div class="w-full "><!--  -->
+                                <div class="w-full" x-data="{ hasError: false }"><!--  -->
 
                                     <label class="block mb-3 text-sm font-medium text-black dark:text-white">
                                         Toewijzen aan
                                     </label>
-                                    <div wire:ignore.self x-data="select({ data: $wire.entangle('employees'), emptyOptionsMessage: 'Geen personen gevonden.', name: 'name', placeholder: 'Selecteer of zoek een naam' })" x-init="init()"
-                                        @click.away="closeListbox()" @keydown.escape="closeListbox()" class="relative">
+                                    <div x-data="select({ data: $wire.entangle('employees'), emptyOptionsMessage: 'Geen personen gevonden.', name: 'name', placeholder: 'Selecteer of zoek een naam' })" x-init="init()" @click.away="closeListbox()"
+                                        @keydown.escape="closeListbox()" class="relative">
                                         <span class="inline-block w-full rounded-md shadow-sm ">
-                                            <button
-                                                @error('taskType') wire:keydown="clearError('selectedEmployee')" @enderror
-                                                type="button" x-ref="button" @click="toggleListboxVisibility()"
+                                            <button type="button" x-ref="button" @click="toggleListboxVisibility()"
                                                 :aria-expanded="open" aria-haspopup="listbox"
-                                                class="text-left w-full relative transition duration-150 ease-in-out rounded border-[1.5px] border-stroke bg-transparent px-5 py-3 font-normal text-black outline-none focus:border-primary active:border-primary disabled:cursor-default disabled:bg-whiter dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-primary {{ $errors->has('selectedEmployee') ? 'border-red-500 dark:border-red-500' : '' }}">
+                                                class="text-left w-full relative transition duration-150 ease-in-out rounded border-[1.5px] border-stroke bg-transparent px-5 py-3 font-normal text-black outline-none focus:border-primary active:border-primary disabled:cursor-default disabled:bg-whiter dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-primary "
+                                                :class="{ 'border-red-500 dark:border-red-500': hasError }">
                                                 <span x-show="! open"
                                                     x-text="value in options ? options[value] : placeholder"
                                                     :class="{ 'text-gray-500': !(value in options) }"
@@ -135,7 +326,8 @@
                                                 <template x-for="(key, index) in Object.keys(options)"
                                                     :key="index">
                                                     <li :id="name + 'Option' + focusedOptionIndex"
-                                                        @click="selectOption()" @mouseenter="focusedOptionIndex = index"
+                                                        @click="selectOption(), hasError = false"
+                                                        @mouseenter="focusedOptionIndex = index"
                                                         @mouseleave="focusedOptionIndex = null" role="option"
                                                         :aria-selected="focusedOptionIndex === index"
                                                         :class="{
@@ -174,45 +366,54 @@
 
                                                 <div x-show="! Object.keys(options).length"
                                                     x-text="emptyOptionsMessage"
-                                                    class="px-3 py-2 text-gray-900 cursor-default select-none"></div>
+                                                    class="px-3 py-2 text-gray-900 cursor-default select-none">
+                                                </div>
                                             </ul>
                                         </div>
                                     </div>
-
+                                    @error('selectedEmployee')
+                                        <span class="mt-1 text-xs text-red-500 dark:text-red-500" x-init="hasError = true"
+                                            wire:key="{{ uniqid('selectedEmployee') }}" x-show="hasError">
+                                            {{ $message }}
+                                        </span>
+                                    @enderror
 
                                 </div>
-                                @error('selectedEmployee')
-                                    <span class="mt-1 text-xs text-red-500 dark:text-red-500">{{ $message }}</span>
-                                @enderror
+
                             </div>
 
                             <div class="mb-4">
 
-                                <div class="w-full">
+                                <div class="w-full" x-data="{ hasError: false }">
                                     <label class="block mb-3 text-sm font-medium text-black dark:text-white">
                                         Type taak
                                     </label>
                                     <input type="text" wire:model="taskType"
                                         placeholder="Voorbeeld: Logo ontwerpen"
-                                        class="w-full rounded border-[1.5px] border-stroke bg-transparent px-5 py-3 font-normal text-black outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-whiter dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-primary {{ $errors->has('taskDescription') ? 'border-red-500 dark:border-red-500' : '' }}"
-                                        @error('taskType') wire:keydown="clearError('taskType')" @enderror>
+                                        class="w-full rounded border-[1.5px] border-stroke bg-transparent px-5 py-3 font-normal text-black outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-whiter dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-primary"
+                                        :class="{ 'border-red-500 dark:border-red-500': hasError }"
+                                        @input="hasError=false">
                                     @error('taskType')
-                                        <span
-                                            class="mt-1 text-xs text-red-500 dark:text-red-500">{{ $message }}</span>
+                                        <span class="mt-1 text-xs text-red-500 dark:text-red-500" x-init="hasError = true"
+                                            wire:key="{{ uniqid('taskType') }}" x-show="hasError">
+                                            {{ $message }}
+                                        </span>
                                     @enderror
                                 </div>
                             </div>
                             <div class="mb-4">
-                                <div class="w-full">
+                                <div class="w-full" x-data="{ hasError: false }">
                                     <label class="block mb-3 text-sm font-medium text-black dark:text-white">
                                         Beschrijving taak
                                     </label>
                                     <textarea rows="6" wire:model="taskDescription" placeholder="Voer hier de beschrijving in"
-                                        class="w-full rounded border-[1.5px] border-stroke bg-transparent px-5 py-3 font-normal text-black outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-whiter dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-primary {{ $errors->has('taskDescription') ? 'border-red-500 dark:border-red-500' : '' }}"
-                                        @error('taskDescription') wire:keydown="clearError('taskDescription')" @enderror></textarea>
+                                        class="w-full rounded border-[1.5px] border-stroke bg-transparent px-5 py-3 font-normal text-black outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-whiter dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-primary"
+                                        :class="{ 'border-red-500 dark:border-red-500': hasError }" @input="hasError=false"></textarea>
                                     @error('taskDescription')
-                                        <span
-                                            class="mt-1 text-xs text-red-500 dark:text-red-500">{{ $message }}</span>
+                                        <span class="mt-1 text-xs text-red-500 dark:text-red-500" x-init="hasError = true"
+                                            wire:key="{{ uniqid('taskDescription') }}" x-show="hasError">
+                                            {{ $message }}
+                                        </span>
                                     @enderror
                                 </div>
 
@@ -245,30 +446,23 @@
 
                             <div class="mb-4">
 
-                                <div class="w-full" wire:ignore>
+                                <div class="w-full" x-data="{ hasError: false }">
                                     <label class="block mb-3 text-sm font-medium text-black dark:text-white">
                                         Deadline
                                     </label>
-                                    <div class="relative">
-                                        <input wire:model="taskDeadline"
-                                            @error('taskDescription') wire:keydown="clearError('taskDeadline')" @enderror
-                                            class="form-datepicker w-full rounded border-[1.5px] border-stroke bg-transparent px-5 py-3 font-normal outline-none transition focus:border-primary active:border-primary dark:border-form-strokedark dark:bg-form-input dark:focus:border-primary {{ $errors->has('taskDeadline') ? 'border-red-500 dark:border-red-500' : '' }}"
+                                    <div class="relative" wire:ignore>
+                                        <input wire:model="taskDeadline" @input="hasError=false"
+                                            class="form-datepicker w-full rounded border-[1.5px] border-stroke bg-transparent px-5 py-3 font-normal outline-none transition focus:border-primary active:border-primary dark:border-form-strokedark dark:bg-form-input dark:focus:border-primary"
+                                            :class="{ 'border-red-500 dark:border-red-500': hasError }"
                                             placeholder="dd-mm-yyyy" data-class="flatpickr-right" />
-
-                                        <div
-                                            class="absolute inset-0 left-auto flex items-center pointer-events-none right-5">
-                                            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"
-                                                xmlns="http://www.w3.org/2000/svg">
-                                                <path
-                                                    d="M15.7504 2.9812H14.2879V2.36245C14.2879 2.02495 14.0066 1.71558 13.641 1.71558C13.2754 1.71558 12.9941 1.99683 12.9941 2.36245V2.9812H4.97852V2.36245C4.97852 2.02495 4.69727 1.71558 4.33164 1.71558C3.96602 1.71558 3.68477 1.99683 3.68477 2.36245V2.9812H2.25039C1.29414 2.9812 0.478516 3.7687 0.478516 4.75308V14.5406C0.478516 15.4968 1.26602 16.3125 2.25039 16.3125H15.7504C16.7066 16.3125 17.5223 15.525 17.5223 14.5406V4.72495C17.5223 3.7687 16.7066 2.9812 15.7504 2.9812ZM1.77227 8.21245H4.16289V10.9968H1.77227V8.21245ZM5.42852 8.21245H8.38164V10.9968H5.42852V8.21245ZM8.38164 12.2625V15.0187H5.42852V12.2625H8.38164V12.2625ZM9.64727 12.2625H12.6004V15.0187H9.64727V12.2625ZM9.64727 10.9968V8.21245H12.6004V10.9968H9.64727ZM13.8379 8.21245H16.2285V10.9968H13.8379V8.21245ZM2.25039 4.24683H3.71289V4.83745C3.71289 5.17495 3.99414 5.48433 4.35977 5.48433C4.72539 5.48433 5.00664 5.20308 5.00664 4.83745V4.24683H13.0504V4.83745C13.0504 5.17495 13.3316 5.48433 13.6973 5.48433C14.0629 5.48433 14.3441 5.20308 14.3441 4.83745V4.24683H15.7504C16.0316 4.24683 16.2566 4.47183 16.2566 4.75308V6.94683H1.77227V4.75308C1.77227 4.47183 1.96914 4.24683 2.25039 4.24683ZM1.77227 14.5125V12.2343H4.16289V14.9906H2.25039C1.96914 15.0187 1.77227 14.7937 1.77227 14.5125ZM15.7504 15.0187H13.8379V12.2625H16.2285V14.5406C16.2566 14.7937 16.0316 15.0187 15.7504 15.0187Z"
-                                                    fill="#64748B" />
-                                            </svg>
-                                        </div>
                                     </div>
+                                    @error('taskDeadline')
+                                        <span class="mt-1 text-xs text-red-500 dark:text-red-500" x-init="hasError = true"
+                                            wire:key="{{ uniqid('taskDeadlineError') }}" x-show="hasError">
+                                            {{ $message }}
+                                        </span>
+                                    @enderror
                                 </div>
-                                @error('taskDeadline')
-                                    <span class="mt-1 text-xs text-red-500 dark:text-red-500">{{ $message }}</span>
-                                @enderror
 
                             </div>
 

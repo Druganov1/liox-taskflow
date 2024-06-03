@@ -2,15 +2,20 @@
 
 namespace App\Livewire\Auth\Dashboard;
 
+use App\Livewire\Addons\Toast;
 use Livewire\Component;
 use Livewire\Attributes\Validate;
 use App\Models\Tasks as LioxTask;
 use Carbon\Carbon;
-
+use Livewire\WithPagination;
+use App\Livewire\Auth\Dashboard\Home;
+use App\Livewire\Dashboard;
 
 class Tasks extends Component
 {
+    use WithPagination;
 
+    public $dept;
 
     public $employees = [
         5 => 'Nawid Keshawarz',
@@ -44,8 +49,15 @@ class Tasks extends Component
     public $taskPriority = 0;
 
 
-    public function createTask(){
+    public $existingRecords = false;
+    public $perPage = 10;
+    public $searchQuery = '';
 
+    public $filter = '';
+
+
+
+    public function createTask(){
     //validate the input
     $this->validate();
 
@@ -58,26 +70,47 @@ class Tasks extends Component
         'type' => $this->taskType,
         'description' => $this->taskDescription,
         'priority' => $this->taskPriority,
-        'created_by' => auth()->user()->id
+        'created_by' => auth()->user()->id,
+        'department' => $this->dept
     ]);
 
 
     $this->taskDeadline = null;
-    $this->selectedEmployee = null;
     $this->taskType = null;
     $this->taskDescription = null;
-    $this->taskPriority = null;
+
+
 
     }
 
-    public function clearError($field)
-{
-    $this->resetErrorBag($field);
-}
+    public function mount()
+    {
+        $this->dispatch('notify')->to(Toast::class); // Example usage
+
+
+        $this->dept = request()->route('department');
+
+        $this->existingRecords = LioxTask::where('department', $this->dept)->exists();
+    }
 
 
     public function render()
     {
-        return view('livewire.auth.dashboard.tasks');
+        $query = LioxTask::query();
+
+        if (!empty($this->searchQuery)) {
+            $query->search($this->searchQuery);
+        }
+
+        if ($this->filter === 'expired') {
+            $query->where('deadline', '<', now());
+        } elseif ($this->filter === 'unfinished') {
+            $query->where('completed',  0);
+        } elseif ($this->filter === 'finished') {
+            $query->where('completed', 1);
+        }
+
+        $tasks = $query->where('department', $this->dept)->paginate($this->perPage);
+        return view('livewire.auth.dashboard.tasks', compact('tasks'));
     }
 }

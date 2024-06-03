@@ -25,13 +25,16 @@
 
 <body x-data="{ 'loaded': true, 'darkMode': true, 'stickyMenu': false, 'sidebarToggle': false, 'scrollTop': false }" x-init="darkMode = JSON.parse(localStorage.getItem('darkMode'));
 $watch('darkMode', value => localStorage.setItem('darkMode', JSON.stringify(value)))" :class="{ 'dark text-bodydark bg-boxdark-2': darkMode === true }">
+    @livewire('addons.toast')
     @auth
-
         <div class="flex h-screen overflow-hidden">
             @livewire('partials.sidebar')
-            <div class="relative flex flex-col flex-1 overflow-x-hidden overflow-y-auto">
+            <div class="relative flex flex-col flex-1 overflow-x-hidden">
                 @livewire('auth.partials.header')
-                {{ $slot }}
+                <div class="flex-1 overflow-y-auto">
+
+                    {{ $slot }}
+                </div>
             </div>
         </div>
     @else
@@ -40,5 +43,8 @@ $watch('darkMode', value => localStorage.setItem('darkMode', JSON.stringify(valu
 
 
 </body>
+
+
+
 
 </html>

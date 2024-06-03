@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
+
 class Tasks extends Model
 {
     use HasFactory;
@@ -17,10 +18,20 @@ class Tasks extends Model
         'priority',
         'completed',
         'completed_at',
-        'created_by'
+        'created_by',
+        'department',
     ];
 
-    public function assignee()
+    public function scopeSearch($query, $searchQuery)
+    {
+        $query->where('type', 'like', "%{$searchQuery}%")
+              ->orWhere('description', 'like', "%{$searchQuery}%")
+              ->orWhereHas('assigned_to', function ($subquery) use ($searchQuery) {
+                  $subquery->where('name', 'like', "%{$searchQuery}%");
+              });
+    }
+
+    public function assigned_to()
     {
         return $this->belongsTo(User::class, 'assignee');
     }
