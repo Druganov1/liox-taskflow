@@ -14,7 +14,7 @@
                 <div class="flex items-end justify-between mt-4">
                     <div>
                         <h4 class="mb-2 font-bold text-black text-title-md dark:text-white">
-                            {{ $dayTasksTotal ?? 0 }}
+                            {{ $tasksToday ?? 0 }}
                         </h4>
                         <span class="text-sm font-medium">Taken vandaag</span>
                     </div>
@@ -36,7 +36,7 @@
                 <div class="flex items-end justify-between mt-4">
                     <div>
                         <h4 class="mb-2 font-bold text-black text-title-md dark:text-white">
-                            {{ $weekTasksTotal ?? 0 }}
+                            {{ $tasksThisWeek ?? 0 }}
                         </h4>
                         <span class="text-sm font-medium">Taken deze week</span>
                     </div>
@@ -57,7 +57,7 @@
                 <div class="flex items-end justify-between mt-4">
                     <div>
                         <h4 class="mb-2 font-bold text-black text-title-md dark:text-white">
-                            {{ $tasksTotal ?? 0 }}
+                            {{ $totalTasks ?? 0 }}
                         </h4>
                         <span class="text-sm font-medium">Taken totaal</span>
                     </div>

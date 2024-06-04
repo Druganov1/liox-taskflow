@@ -380,7 +380,8 @@
                                         x-text="toast.message"></p>
                                 </div>
                                 <p x-show="toast.description" :class="{ 'pl-5': toast.type!='default' }"
-                                    class="mt-1.5 text-xs leading-none opacity-70" x-text="toast.description"></p>
+                                    class="mt-1.5 text-xs leading-none opacity-100 text-black"
+                                    x-text="toast.description"></p>
                             </div>
                         </template>
                         <template x-if="toast.html">
@@ -409,14 +410,16 @@
         </ul>
         @script
             <script>
-                $wire.on('notify', () => {
-
-                    console.log("okay")
-                    toast('Message', {
-                        type: 'success',
-                        description: 'Short description',
-                        position: 'top-right',
-                        html: '<div>Custom HTML content</div>'
+                $wire.on('notify', (event) => {
+                    let message = event.title;
+                    let description = event.message;
+                    let type = event.type;
+                    let html = event.html || '';
+                    toast(message, {
+                        type: type,
+                        description: description,
+                        position: 'top-left',
+                        html: html
                     });
                 });
             </script>

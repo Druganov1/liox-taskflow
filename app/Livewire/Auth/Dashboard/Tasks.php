@@ -79,13 +79,14 @@ class Tasks extends Component
     $this->taskType = null;
     $this->taskDescription = null;
 
+    $this->dispatch('notify', title: "Success", type:"success", message:"Taak is aangemaakt")->to(Toast::class);
+
 
 
     }
 
     public function mount()
     {
-        $this->dispatch('notify')->to(Toast::class); // Example usage
 
 
         $this->dept = request()->route('department');
