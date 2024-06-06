@@ -7,6 +7,7 @@ use Laravel\Socialite\Contracts\Provider;
 use Laravel\Socialite\Facades\Socialite;
 use Illuminate\Support\Facades\Auth;
 use App\Livewire\Auth\Dashboard as AuthDashboard;
+use App\Livewire\Auth\Dashboard\Admin\Wordlist;
 use App\Livewire\Auth\Dashboard\Tasks;
 
 
@@ -47,6 +48,12 @@ Route::middleware(['auth'])->group(function () {
     Route::group(['prefix' => 'dashboard'], function () {
         Route::get('/', AuthDashboard\home::class)->name('dashboard');
         Route::get('/tasks/{department}', Tasks::class)->name('tasks');
+
+        Route::group(['prefix' => 'admin'], function () {
+            Route::get('/wordlist', Wordlist::class)->name('admin.wordlist');
+
+        });
+
     });
 
 });
