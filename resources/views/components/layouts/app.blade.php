@@ -34,6 +34,9 @@ $watch('darkMode', value => localStorage.setItem('darkMode', JSON.stringify(valu
                 <div class="flex-1 overflow-y-auto">
 
                     {{ $slot }}
+                    @if (!auth()->user()->setup_completed)
+                        <x-onboarding />
+                    @endif
                 </div>
             </div>
         </div>
