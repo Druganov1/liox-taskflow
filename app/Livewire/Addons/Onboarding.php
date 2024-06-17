@@ -6,11 +6,13 @@ use Livewire\Component;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use PhpParser\Node\Expr\ErrorSuppress;
-use App\Livewire\Addons\Toast;
+use App\Livewire\Addons\ShowsToast;
+use App\ShowToast;
 
 class Onboarding extends Component
 {
 
+    use ShowToast;
 
 
     public $modalOpen;
@@ -53,7 +55,8 @@ class Onboarding extends Component
         $this->modalOpen = false;
 
 
-        $this->dispatch('notify', title: "Opgeslagen", type:"success", message:"De gegevens zijn opgeslagen!")->to(Toast::class);
+
+        $this->showToast('Opgeslagen', 'success', 'Je instellingen zijn opgeslagen!');
 
 
     }
