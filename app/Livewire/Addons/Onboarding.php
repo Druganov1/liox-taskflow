@@ -56,7 +56,7 @@ class Onboarding extends Component
 
 
 
-        $this->showToast('Opgeslagen', 'success', 'Je instellingen zijn opgeslagen!');
+        $this->notify('Opgeslagen', 'success', 'Je instellingen zijn opgeslagen!');
 
 
     }
