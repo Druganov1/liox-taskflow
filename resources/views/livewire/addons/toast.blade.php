@@ -411,6 +411,7 @@
         @script
             <script>
                 $wire.on('notify', (event) => {
+                    console.log('notify called');
                     let message = event.title;
                     let description = event.message;
                     let type = event.type;

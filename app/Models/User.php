@@ -25,6 +25,9 @@ class User extends Authenticatable
         'provider_token',
         'provider_refresh_token',
         'avatar',
+        'department',
+        'setup_completed',
+        'office_location',
 
     ];
 

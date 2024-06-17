@@ -35,7 +35,7 @@ $watch('darkMode', value => localStorage.setItem('darkMode', JSON.stringify(valu
 
                     {{ $slot }}
                     @if (!auth()->user()->setup_completed)
-                        <x-onboarding />
+                        @livewire('addons.onboarding')
                     @endif
                 </div>
             </div>
