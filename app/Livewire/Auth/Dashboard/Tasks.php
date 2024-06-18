@@ -10,25 +10,31 @@ use Carbon\Carbon;
 use Livewire\WithPagination;
 use App\Livewire\Auth\Dashboard\Home;
 use App\Livewire\Dashboard;
+use App\ShowToast;
+use App\Models\User;
+use App\Models\Wordlist as LioxWordlist;
 
 class Tasks extends Component
 {
     use WithPagination;
+    use ShowToast;
+
 
     public $dept;
 
-    public $employees = [
-        5 => 'Nawid Keshawarz',
-        25 => 'Alice',
-        33 => 'Bobsss',
-        44 => 'Emily',
-        52 => 'Michael',
-        6 => 'Sophia',
-        7 => 'David',
-        8 => 'Olivia',
-        9 => 'James',
-        10 => 'Emma'
+    public $employees;
+    public $words;
+
+
+    public $departments = [
+        'CRF',
+        'KAM',
+        'HRM',
+        'ICT',
+        'MCD',
+        'TEN',
     ];
+
 
     #[Validate('required', message: 'Kies een deadline')]
     #[Validate('date', message: 'Geen geldige datum')]
@@ -58,16 +64,17 @@ class Tasks extends Component
 
 
     public function createTask(){
-    //validate the input
-    $this->validate();
 
+    //validate the input
+$this->validate();
     //transform the date to the correct format
-    $taskDeadline = Carbon::createFromFormat('d-m-Y', $this->taskDeadline)->format('Y-m-d');
+    $formattedDeadline = \Carbon\Carbon::parse($this->taskDeadline)->toDateTimeString();
+    $taskname = $this->words[$this->taskType];
 
     LioxTask::create([
-        'deadline' => $taskDeadline,
+        'deadline' => $formattedDeadline,
         'assignee' => $this->selectedEmployee,
-        'type' => $this->taskType,
+        'type' => $taskname,
         'description' => $this->taskDescription,
         'priority' => $this->taskPriority,
         'created_by' => auth()->user()->id,
@@ -78,8 +85,10 @@ class Tasks extends Component
     $this->taskDeadline = null;
     $this->taskType = null;
     $this->taskDescription = null;
+    if(!$this->existingRecords){
+        $this->existingRecords = true;}
 
-    $this->dispatch('notify', title: "Success", type:"success", message:"Taak is aangemaakt")->to(Toast::class);
+    $this->notify("Success", "success", "Taak is aangemaakt");
 
 
 
@@ -90,6 +99,16 @@ class Tasks extends Component
 
 
         $this->dept = request()->route('department');
+
+
+        if (!in_array($this->dept, $this->departments)) {
+            abort(404);
+            return;
+        }
+
+        $this->employees = User::where('department', $this->dept)->pluck('name', 'id')->toArray();
+        $this->words = LioxWordlist::where('department', $this->dept)->pluck('word', 'id')->toArray();
+
 
         $this->existingRecords = LioxTask::where('department', $this->dept)->exists();
     }
@@ -112,6 +131,7 @@ class Tasks extends Component
         }
 
         $tasks = $query->where('department', $this->dept)->paginate($this->perPage);
+
         return view('livewire.auth.dashboard.tasks', compact('tasks'));
     }
 }

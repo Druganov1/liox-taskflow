@@ -36,6 +36,11 @@ class Tasks extends Model
         return $this->belongsTo(User::class, 'assignee');
     }
 
+    public function wordlist()
+    {
+        return $this->belongsTo(Wordlist::class, 'type', 'word');
+    }
+
     public function createdBy()
     {
         return $this->belongsTo(User::class, 'created_by');

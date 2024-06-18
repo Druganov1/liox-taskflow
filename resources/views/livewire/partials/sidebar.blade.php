@@ -177,16 +177,7 @@
                                         </a>
                                     </li>
 
-                                    <li>
-                                        <a class="group relative flex items-center gap-2.5 rounded-md px-4 font-medium text-bodydark2 duration-300 ease-in-out hover:text-white"
-                                            wire:navigate href="{{ route('tasks', ['department' => 'DMS']) }}"
-                                            :class="{{ request()->routeIs('tasks') && request()->route('department') == 'DMS' ? 'true' : 'false' }}
-                                                &&
-                                                '!text-white'">
-                                            <i class="fa-solid fa-file-invoice"></i>
-                                            DMS
-                                        </a>
-                                    </li>
+
 
                                     <li>
                                         <a class="group relative flex items-center gap-2.5 rounded-md px-4 font-medium text-bodydark2 duration-300 ease-in-out hover:text-white"

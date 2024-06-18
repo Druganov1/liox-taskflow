@@ -8,11 +8,13 @@ use App\Models\wordlist as LioxWordlist;
 use Livewire\Attributes\Rule;
 use Livewire\Attributes\Validate;
 use Livewire\WithPagination;
+use App\ShowToast;
 
 class Wordlist extends Component
 {
 
     use WithPagination;
+    use ShowToast;
 
 
     public $departments = [
@@ -58,7 +60,7 @@ class Wordlist extends Component
 
         $this->word = '';
         $this->priority = 1;
-        $this->dispatch('notify', title: "Success", type:"success", message:"Woord toegevoegd")->to(Toast::class);
+        $this->notify('Success', 'success', 'Woord toegevoegd');
 
     }
 
