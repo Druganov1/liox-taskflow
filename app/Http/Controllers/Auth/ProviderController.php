@@ -33,6 +33,7 @@ class ProviderController extends Controller
                 'provider_id' => $SocialUser->id
             ])->first();
 
+
             if (!$user){ // if user does not exist, create one
                 $user = User::create([
 
@@ -72,6 +73,7 @@ class ProviderController extends Controller
 
 
         } catch (\Exception $e) {
+            dd($e);
             return redirect('/login')->withErrors(['error' => 'Er is een onbekende fout opgetreden. Probeer het later opnieuw.']);
         }
 

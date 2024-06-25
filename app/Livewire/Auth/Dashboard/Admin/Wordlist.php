@@ -35,6 +35,9 @@ class Wordlist extends Component
     public $perPage = 10;
     public $filter = '';
     public $priority = 1;
+    public $linkedTasks = null;
+    public $wordIdToDelete = null;
+    public $ShowDeleteModal = false;
 
 
     #[Validate('required', message: 'Vul een woord in')]
@@ -45,6 +48,25 @@ class Wordlist extends Component
     public $word;
 
 
+
+    public function setDelete($wordId)
+    {
+
+        $this->wordIdToDelete = $wordId;
+
+        $word = LioxWordlist::find($wordId);
+        $this->linkedTasks = $word->tasks()->count();
+        $this->ShowDeleteModal = true;
+    }
+
+    public function confirmDelete()
+    {
+        $word = LioxWordlist::find($this->wordIdToDelete)->delete();
+
+        $this->notify("Success", "success", "Woord is verwijderd");
+        $this->ShowDeleteModal = false;
+
+    }
 
 
 

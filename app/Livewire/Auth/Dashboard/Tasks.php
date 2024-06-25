@@ -60,8 +60,23 @@ class Tasks extends Component
     public $searchQuery = '';
 
     public $filter = '';
+    public $deleteModal;
+
+    public $taskIdToDelete;
 
 
+    public function setDelete($taskId)
+    {
+        $this->taskIdToDelete = $taskId;
+    }
+
+    public function confirmDelete()
+    {
+        LioxTask::find($this->taskIdToDelete)->delete();
+        $this->notify("Success", "success", "Taak is verwijderd");
+        $this->deleteModal = false;
+
+    }
 
     public function createTask(){
 
