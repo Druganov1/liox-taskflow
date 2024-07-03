@@ -33,6 +33,7 @@ class Tasks extends Component
         'ICT',
         'MCD',
         'TEN',
+        'PRJ',
     ];
 
 
@@ -40,7 +41,6 @@ class Tasks extends Component
     #[Validate('date', message: 'Geen geldige datum')]
     public $taskDeadline = null;
 
-    #[Validate('required', message: 'Selecteer een medewerker')]
     public $selectedEmployee = null;
 
     #[Validate('required', message: 'Vul type taak in')]
@@ -59,10 +59,15 @@ class Tasks extends Component
     public $perPage = 10;
     public $searchQuery = '';
 
+    #[Validate('required', message: 'Kies een vestiging')]
+    public $location = 'NIJ';
+
     public $filter = '';
     public $deleteModal;
 
     public $taskIdToDelete;
+    public $edit = false;
+
 
 
     public function setDelete($taskId)
@@ -82,17 +87,16 @@ class Tasks extends Component
 
     //validate the input
 $this->validate();
-    //transform the date to the correct format
+
     $formattedDeadline = \Carbon\Carbon::parse($this->taskDeadline)->toDateTimeString();
-    $taskname = $this->words[$this->taskType];
 
     LioxTask::create([
         'deadline' => $formattedDeadline,
         'assignee' => $this->selectedEmployee,
-        'type' => $taskname,
         'description' => $this->taskDescription,
         'priority' => $this->taskPriority,
         'created_by' => auth()->user()->id,
+        'type' => $this->taskType,
         'department' => $this->dept
     ]);
 
@@ -109,6 +113,8 @@ $this->validate();
 
     }
 
+
+
     public function mount()
     {
 
@@ -121,7 +127,6 @@ $this->validate();
             return;
         }
 
-        $this->employees = User::where('department', $this->dept)->pluck('name', 'id')->toArray();
         $this->words = LioxWordlist::where('department', $this->dept)->pluck('word', 'id')->toArray();
 
 
@@ -131,6 +136,7 @@ $this->validate();
 
     public function render()
     {
+        $this->employees = User::where('department', $this->dept)->where('office_location', $this->location)->pluck('name', 'id')->toArray();
         $query = LioxTask::query();
 
         if (!empty($this->searchQuery)) {

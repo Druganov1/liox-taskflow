@@ -1,5 +1,5 @@
 <div>
-    <div x-data="{ 'DeleteModalOpen': $wire.entangle('ShowDeleteModal').live, 'linkedTasks':$wire.entangle('linkedTasks').live }">
+    <div x-data="{ DeleteModalOpen: $wire.entangle('ShowDeleteModal').live, linkedTasks:$wire.entangle('linkedTasks').live, type: $wire.entangle('type').live, word:@entangle('word'), edit_word:'', edit_prio:'', openModal: false, edit_id:$wire.entangle('edit_id').live }">
 
         <div class="p-4 mx-auto max-w-screen-2xl md:p-6 2xl:p-10">
 
@@ -177,26 +177,26 @@
                                             {{ $word->word }}</th>
                                         <td class="px-6 py-4"> <span
                                                 class="inline-flex items-center px-2.5 py-1.5 text-xs font-medium rounded-full
-                                        @if ($word->priority == 0) bg-blue-600 text-blue-600 border border-blue-800
-                                        @elseif ($word->priority == 1) bg-green-600 text-green-600 border border-green-800
-                                        @elseif ($word->priority == 2) bg-yellow-600 text-yellow-600 border border-yellow-800
+                                        @if ($word->priority == 1) bg-purple-600 text-purple-600 border border-purple-800
+                                        @elseif ($word->priority == 2) bg-red-600 text-red-600 border border-red-800
                                         @elseif ($word->priority == 3) bg-orange-600 text-orange-600 border border-orange-800
-                                        @elseif ($word->priority == 4) bg-red-600 text-red-600 border border-red-800
-                                        @else bg-purple-600 text-purple-600 border border-purple-800 @endif
+                                        @elseif ($word->priority == 4) bg-yellow-600 text-yellow-600 border border-yellow-800
+                                        @elseif ($word->priority == 5) bg-green-600 text-green-600 border border-green-800
+                                        @else bg-blue-600 text-blue-600 border border-blue-800 @endif
                                         bg-opacity-10 text-opacity-90">
-                                                @if ($word->priority == 0)
-                                                    Zeer laag 💤
-                                                @elseif ($word->priority == 1)
-                                                    Laag ✔️
-                                                @elseif ($word->priority == 2)
-                                                    Normaal ℹ️
-                                                @elseif ($word->priority == 3)
-                                                    Gemiddeld ⚠️
-                                                @elseif ($word->priority == 4)
-                                                    Hoog 🚨
-                                                @else
-                                                    Zeer hoog 🔥
-                                                @endif
+                                        @if ($word->priority == 1)
+                                            Zeer hoog 🔥
+                                        @elseif ($word->priority == 2)
+                                            Hoog 🚨
+                                        @elseif ($word->priority == 3)
+                                            Gemiddeld ⚠️
+                                        @elseif ($word->priority == 4)
+                                            Normaal ℹ️
+                                        @elseif ($word->priority == 5)
+                                            Laag ✔️
+                                        @else
+                                            Zeer laag 💤
+                                        @endif
                                             </span></td>
                                         <td class="px-6 py-4">{{ count($word->tasks) }}</td>
 
@@ -220,7 +220,7 @@
                                                 </button>
                                                 <div x-show="openDropDown" @click.outside="openDropDown = false"
                                                     class="absolute right-0 top-full z-40 w-37.5 space-y-1 rounded bg-white p-2 shadow-card dark:bg-boxdark-2">
-                                                    <button
+                                                    <button @click="openModal = !openModal, type = 'edit', edit_word = '{{ $word->word }}', edit_prio = '{{ $word->priority }}', edit_id = '{{ $word->id }}', word='{{ $word->word }}'"
                                                         class="w-full rounded px-3 py-1.5 text-left text-sm hover:bg-gray-2 dark:hover:bg-graydark">
                                                         Bewerken
                                                     </button>
@@ -279,9 +279,8 @@
 
 
 
-
-            <div x-data="{ open: false }" class="relative">
-                <button @click="open = !open"
+            <div class="relative">
+                <button @click="openModal = !openModal, type = 'new'"
                     class="inline-flex items-center justify-center gap-2.5 rounded-full bg-primary px-10 py-4 text-center font-medium text-white hover:bg-opacity-90 lg:px-8 xl:px-10">
                     <span>
                         <i class="fa-solid fa-plus"></i>
@@ -290,22 +289,23 @@
                 </button>
 
                 <div class="fixed inset-0 z-[999] bg-black bg-opacity-30 backdrop-filter backdrop-blur-sm"
-                    x-show="open" @click="open = false">
+                    x-show="openModal" @click="openModal = !openModal">
                 </div>
 
 
 
-                <div x-show="open" x-transition:enter="transition ease-out duration-300 transform"
+                <div x-cloak x-show="openModal" x-transition:enter="transition ease-out duration-300 transform"
                     x-transition:enter-start="translate-x-full" x-transition:enter-end="translate-x-0"
                     x-transition:leave="transition ease-in duration-300 transform"
                     x-transition:leave-start="translate-x-0" x-transition:leave-end="translate-x-full"
                     class="fixed inset-y-0 right-0 w-full overflow-auto bg-white shadow-lg dark:bg-boxdark z-999 md:w-1/2 lg:w-1/3 dark:bg-gray-800">
                     <div class="relative p-6">
-                        <button type="button" @click="open = false"
+                        <button type="button" @click="openModal = false"
                             class="absolute text-gray-700 rounded-full top-4 right-4 dark:text-gray-300 hover:text-red-500">
                             <i class="fa-solid fa-xmark"></i>
                         </button>
-                        <h2 class="mb-4 text-2xl font-bold text-gray-900 dark:text-gray-100">Woord toevoegen
+                        <h2 class="mb-4 text-2xl font-bold text-gray-900 dark:text-gray-100"
+                        x-text="type === 'edit' ? 'Woord bewerken' : 'Woord toevoegen'">
                         </h2>
                         <form wire:submit="addWord">
                             <div class="flex flex-col">
@@ -315,11 +315,12 @@
                                         <label class="block mb-3 text-sm font-medium text-black dark:text-white">
                                             Woord
                                         </label>
-                                        <input type="text" wire:model="word"
+                                        <input type="text" x-model="word"
                                             placeholder="Voorbeeld: Sollicitatiegesprek"
                                             class="w-full rounded border-[1.5px] border-stroke bg-transparent px-5 py-3 font-normal text-black outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-whiter dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-primary"
                                             :class="{ 'border-red-500 dark:border-red-500': hasError }"
-                                            @input="hasError=false">
+                                            @input="hasError=false"
+                                            :value="type === 'edit' ? edit_word : ''">
                                         @error('word')
                                             <span class="mt-1 text-xs text-red-500 dark:text-red-500"
                                                 x-init="hasError = true" wire:key="{{ uniqid('taskType') }}"
@@ -337,16 +338,17 @@
                                         </label>
                                         <div x-data="{ isOptionSelected: false }"
                                             class="relative z-20 bg-transparent dark:bg-form-input">
-                                            <select wire:model="priority"
+                                            <select wire:model.live="priority"
                                                 class="relative z-20 w-full px-5 py-3 text-black transition bg-transparent border rounded outline-none appearance-none border-stroke focus:border-primary active:border-primary dark:border-form-strokedark dark:bg-form-input dark:focus:border-primary dark:text-white"
                                                 :class="isOptionSelected && 'text-black dark:text-white'"
-                                                @change="isOptionSelected = true">
-                                                <option value="0" class="text-body">0 | Zeer laag 💤</option>
-                                                <option value="1" class="text-body">1 | Laag ✔️</option>
-                                                <option value="2" class="text-body">2 | Normaal ℹ️</option>
+                                                @change="isOptionSelected = true"
+                                                :value="type === 'edit' ? edit_prio : ''">
+                                                <option value="6" class="text-body">6 | Zeer laag 💤</option>
+                                                <option value="5" class="text-body">5 | Laag ✔️</option>
+                                                <option value="4" class="text-body">4 | Normaal ℹ️</option>
                                                 <option value="3" class="text-body">3 | Gemiddeld ⚠️</option>
-                                                <option value="4" class="text-body">4 | Hoog 🚨</option>
-                                                <option value="5" class="text-body">5 | Zeer hoog 🔥</option>
+                                                <option value="2" class="text-body">2 | Hoog 🚨</option>
+                                                <option value="1" class="text-body">1 | Zeer hoog 🔥</option>
 
                                             </select>
 
@@ -357,10 +359,10 @@
 
 
                                 <div class="flex justify-end">
-                                    <button type="button" @click="open = false"
+                                    <button type="button" @click="openModal = false"
                                         class="px-4 py-2 mr-2 text-gray-700 bg-gray-300 rounded dark:bg-gray-600 dark:text-gray-200 hover:bg-gray-400 dark:hover:bg-gray-500">Annuleren</button>
                                     <button type="submit"
-                                        class="px-4 py-2 text-white bg-blue-600 rounded hover:bg-blue-700">Toevoegen</button>
+                                        class="px-4 py-2 text-white bg-blue-600 rounded hover:bg-blue-700" x-text="type === 'edit' ? 'Opslaan' : 'Toevoegen'"></button>
                                 </div>
                             </div>
                         </form>
@@ -445,7 +447,6 @@
                                 if (!this.open) return this.toggleListboxVisibility()
 
                                 this.value = Object.keys(this.options)[this.focusedOptionIndex]
-                                console.log(this.value);
                                 this.closeListbox()
 
                             },
@@ -472,7 +473,7 @@
                 </script>
 
             </div>
-        <div x-show="DeleteModalOpen" x-transition=""
+        <div x-cloak x-show="DeleteModalOpen" x-transition=""
             class="fixed top-0 left-0 flex items-center justify-center w-full h-full min-h-screen px-4 py-5 z-999999 bg-black/90">
             <div class="relative p-4 text-center bg-white rounded-lg shadow dark:bg-boxdark sm:p-6">
                 <button type="button"

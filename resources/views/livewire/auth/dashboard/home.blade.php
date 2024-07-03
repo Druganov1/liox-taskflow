@@ -87,7 +87,7 @@
 
                 <div class="flex items-center justify-center">
                     <div>
-                        <div x-data="{ open: false }" class="relative">
+                        <div x-cloak x-data="{ open: false }" class="relative">
                             <button @click="open = !open"
                                 class="inline-flex items-center justify-center gap-2.5 rounded-full bg-primary px-10 py-4 text-center font-medium text-white hover:bg-opacity-90 lg:px-8 xl:px-10">
                                 <span>
@@ -401,10 +401,10 @@
                                                             const daysToFriday = (week - 1) * 7 + 4; // Days to Friday (0-based index, so 4 is Friday)
                                                             const friday = new Date(firstDayOfYear);
                                                             friday.setDate(firstDayOfYear.getDate() + daysToFriday);
-                                                
+
                                                             // Add 1 day to the calculated Friday date
                                                             friday.setDate(friday.getDate() + 1);
-                                                
+
                                                             // Extract YYYY-MM-DD format without time
                                                             const isoDate = friday.toISOString().split('T')[0];
                                                             this.selectedDate = isoDate;
@@ -412,11 +412,11 @@
                                                             this.selectedWeek = week;
                                                             this.datePickerOpen = false;
                                                             this.hasError = false;
-                                                
+
                                                             // Emit a custom event to Livewire with the selected date
                                                         }
                                                     },
-                                                
+
                                                     previousYear() {
                                                         if (this.currentYear > new Date().getFullYear()) {
                                                             this.currentYear--;

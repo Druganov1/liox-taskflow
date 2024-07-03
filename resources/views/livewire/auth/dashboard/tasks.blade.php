@@ -1,5 +1,5 @@
 <div>
-    <div x-data="{ 'DeleteModalOpen': $wire.entangle('deleteModal').live }">
+    <div x-data="{ DeleteModalOpen: $wire.entangle('deleteModal').live, edit: $wire.entangle('edit').live, openModal: false, edit_employee: null, edit_task:null, edit_desc: null, edit_deadline:null}">
 
         <div class="p-4 mx-auto max-w-screen-2xl md:p-6 2xl:p-10">
 
@@ -83,7 +83,6 @@
                             </thead>
                             <tbody class="bg-white dark:bg-boxdark">
 
-
                                 @foreach ($tasks as $task)
                                     <tr class="border-b border-[#EEEEEE] dark:border-strokedark" x-data="{ open: false }"
                                         wire:key='{{ $task->id }}'>
@@ -91,31 +90,31 @@
 
                                         <td
                                             class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white">
-                                            {{ $task->type }}</td>
+                                            {{ $task->assigned_to->office_location  . '-' . \Carbon\Carbon::parse($task->deadline)->isoWeek() . '-'.$task->department .'-P'.$task->wordlist->priority}}</td>
                                         <td class="px-6 py-4">{{ $task->assigned_to->name }}</td>
                                         <td class="px-6 py-4">{{ $task->description }}</td>
                                         <td class="px-6 py-4"> <span
                                                 class="inline-flex items-center px-2.5 py-1.5 text-xs font-medium rounded-full
-                                    @if ($task->wordlist->priority == 0) bg-blue-600 text-blue-600 border border-blue-800
-                                    @elseif ($task->wordlist->priority == 1) bg-green-600 text-green-600 border border-green-800
-                                    @elseif ($task->wordlist->priority == 2) bg-yellow-600 text-yellow-600 border border-yellow-800
+                                    @if ($task->wordlist->priority == 1) bg-purple-600 text-purple-600 border border-purple-800
+                                    @elseif ($task->wordlist->priority == 2) bg-red-600 text-red-600 border border-red-800
                                     @elseif ($task->wordlist->priority == 3) bg-orange-600 text-orange-600 border border-orange-800
-                                    @elseif ($task->wordlist->priority == 4) bg-red-600 text-red-600 border border-red-800
-                                    @else bg-purple-600 text-purple-600 border border-purple-800 @endif
+                                    @elseif ($task->wordlist->priority == 4) bg-yellow-600 text-yellow-600 border border-yellow-800
+                                    @elseif ($task->wordlist->priority == 5) bg-green-600 text-green-600 border border-green-800
+                                    @else bg-blue-600 text-blue-600 border border-blue-800 @endif
                                     bg-opacity-10 text-opacity-90">
-                                                @if ($task->wordlist->priority == 0)
-                                                    Zeer laag 💤
-                                                @elseif ($task->wordlist->priority == 1)
-                                                    Laag ✔️
-                                                @elseif ($task->wordlist->priority == 2)
-                                                    Normaal ℹ️
-                                                @elseif ($task->wordlist->priority == 3)
-                                                    Gemiddeld ⚠️
-                                                @elseif ($task->wordlist->priority == 4)
-                                                    Hoog 🚨
-                                                @else
-                                                    Zeer hoog 🔥
-                                                @endif
+                                    @if ($task->wordlist->priority == 1)
+                                        Zeer hoog 🔥
+                                    @elseif ($task->wordlist->priority == 2)
+                                        Hoog 🚨
+                                    @elseif ($task->wordlist->priority == 3)
+                                        Gemiddeld ⚠️
+                                    @elseif ($task->wordlist->priority == 4)
+                                        Normaal ℹ️
+                                    @elseif ($task->wordlist->priority == 5)
+                                        Laag ✔️
+                                    @else
+                                        Zeer laag 💤
+                                    @endif
                                             </span></td>
                                         <td class="px-6 py-4">
                                             <div x-data="{
@@ -233,7 +232,7 @@
                                                 </button>
                                                 <div x-show="openDropDown" @click.outside="openDropDown = false"
                                                     class="absolute right-0 top-full z-40 w-37.5 space-y-1 rounded bg-white p-2 shadow-card dark:bg-boxdark-2">
-                                                    <button
+                                                    <button @click="edit = true, openModal = true, edit_employee='{{$task->assigned_to->id}}', edit_task='{{$task->wordlist->id}}'"
                                                         class="w-full rounded px-3 py-1.5 text-left text-sm hover:bg-gray-2 dark:hover:bg-graydark">
                                                         Bewerken
                                                     </button>
@@ -291,8 +290,8 @@
 
 
 
-            <div x-data="{ open: false }" class="relative">
-                <button @click="open = !open"
+            <div x-cloak x-data class="relative">
+                <button @click="openModal = !openModal"
                     class="inline-flex items-center justify-center gap-2.5 rounded-full bg-primary px-10 py-4 text-center font-medium text-white hover:bg-opacity-90 lg:px-8 xl:px-10">
                     <span>
                         <i class="fa-solid fa-plus"></i>
@@ -301,25 +300,52 @@
                 </button>
 
                 <div class="fixed inset-0 z-[999] bg-black bg-opacity-30 backdrop-filter backdrop-blur-sm"
-                    x-show="open" @click="open = false">
+                    x-show="openModal" @click="openModal = !openModal">
                 </div>
 
 
 
-                <div x-show="open" x-transition:enter="transition ease-out duration-300 transform"
+                <div x-show="openModal"  x-transition:enter="transition ease-out duration-300 transform"
                     x-transition:enter-start="translate-x-full" x-transition:enter-end="translate-x-0"
                     x-transition:leave="transition ease-in duration-300 transform"
                     x-transition:leave-start="translate-x-0" x-transition:leave-end="translate-x-full"
                     class="fixed inset-y-0 right-0 w-full overflow-auto bg-white shadow-lg dark:bg-boxdark z-999 md:w-1/2 lg:w-1/3 dark:bg-gray-800">
                     <div class="relative p-6">
-                        <button type="button" @click="open = false"
+                        <button type="button" @click="openModal = false"
                             class="absolute text-gray-700 rounded-full top-4 right-4 dark:text-gray-300 hover:text-red-500">
                             <i class="fa-solid fa-xmark"></i>
                         </button>
-                        <h2 class="mb-4 text-2xl font-bold text-gray-900 dark:text-gray-100">Nieuwe taak aanmaken
+                        <h2 class="mb-4 text-2xl font-bold text-gray-900 dark:text-gray-100" x-text="edit ? 'Taak bewerken' : 'Nieuwe taak aanmaken'">
                         </h2>
                         <form wire:submit="createTask">
                             <div class="flex flex-col">
+
+                                <div class="mb-4">
+                                    <div class="w-full">
+                                        <label class="block mb-3 text-sm font-medium text-black dark:text-white">
+                                            Vestiging
+                                        </label>
+                                        <div class="relative z-20 bg-transparent dark:bg-form-input">
+                                            <select wire:model.live="location"
+                                                class="relative z-20 w-full px-5 py-3 text-black transition bg-transparent border rounded outline-none appearance-none border-stroke focus:border-primary active:border-primary dark:border-form-strokedark dark:bg-form-input dark:focus:border-primary dark:text-white"
+                                                :class="locationSelected && 'text-black dark:text-white'"
+                                                @change="locationSelected = true">
+                                                <option value="init" class="text-body" selected disabled>Selecteer vestiging
+                                                </option>
+
+                                                <option value="NIJ" class="text-body">Nijmegen (Hoofdkantoor)</option>
+                                                <option value="HAR" class="text-body">Harderwijk</option>
+                                                <option value="MAA" class="text-body">Maastricht</option>
+                                                <option value="ROE" class="text-body">Roermond</option>
+
+
+
+                                            </select>
+
+                                        </div>
+
+                                    </div>
+                                </div>
 
 
                                 <div class="mb-4">
@@ -453,7 +479,7 @@
                                                         @keydown.enter.stop.prevent="selectOption()"
                                                         @keydown.arrow-up.prevent="focusPreviousOption()"
                                                         @keydown.arrow-down.prevent="focusNextOption()" type="search"
-                                                        wire:model="taskType"
+
                                                         class="w-full h-full form-control focus:outline-none dark:bg-form-input dark:text-white" />
 
                                                     <span
@@ -535,6 +561,29 @@
 
                                     </div>
 
+                                </div>
+
+                                <div class="mb-4">
+                                    <div class="w-full">
+                                        <label class="block mb-3 text-sm font-medium text-black dark:text-white">
+                                            Type taak
+                                        </label>
+                                        <div x-data="{ isOptionSelected: false }"
+                                            class="relative z-20 bg-transparent dark:bg-form-input">
+                                            <select wire:model.live="priority"
+                                                class="relative z-20 w-full px-5 py-3 text-black transition bg-transparent border rounded outline-none appearance-none border-stroke focus:border-primary active:border-primary dark:border-form-strokedark dark:bg-form-input dark:focus:border-primary dark:text-white"
+                                                :class="isOptionSelected && 'text-black dark:text-white'"
+                                                @change="isOptionSelected = true"
+                                                :value="type === 'edit' ? edit_prio : ''">
+                                                <option value="HT" class="text-body">HT (Hoofdtaak)</option>
+                                                <option value="BT" class="text-body">BT (Bijtaak)</option>
+                                                <option value="PT" class="text-body">PT (Projectaak)</option>
+
+                                            </select>
+
+                                        </div>
+
+                                    </div>
                                 </div>
                                 <div class="mb-4">
                                     <div class="w-full" x-data="{ hasError: false }">
@@ -695,6 +744,7 @@
                                             </div>
                                         </div>
 
+
                                     </div>
                                 </div>
 
@@ -714,222 +764,190 @@
 
                 </div>
                 <script>
-                    function selectEmployee(config) {
-                        return {
 
 
-                            selected: config.selected,
+function selectEmployee(config) {
+    return {
+        selected: config.selected,
+        data: config.data,
+        emptyOptionsMessage: config.emptyOptionsMessage ?? 'No results match your search.',
+        focusedOptionIndex: null,
+        name: config.name,
+        open: false,
+        options: {},
+        placeholder: config.placeholder ?? 'Select an option',
+        search: '',
+        value: config.selected, // Use the selected property to set the initial value
+
+        closeListbox: function() {
+            this.open = false;
+            this.focusedOptionIndex = null;
+            this.search = '';
+        },
+
+        focusNextOption: function() {
+            if (this.focusedOptionIndex === null) return this.focusedOptionIndex = Object.keys(this.options).length - 1;
+            if (this.focusedOptionIndex + 1 >= Object.keys(this.options).length) return;
+            this.focusedOptionIndex++;
+            this.$refs.listbox.children[this.focusedOptionIndex].scrollIntoView({
+                block: "center",
+            });
+        },
+
+        focusPreviousOption: function() {
+            if (this.focusedOptionIndex === null) return this.focusedOptionIndex = 0;
+            if (this.focusedOptionIndex <= 0) return;
+            this.focusedOptionIndex--;
+            this.$refs.listbox.children[this.focusedOptionIndex].scrollIntoView({
+                block: "center",
+            });
+        },
+
+        init: function() {
+            this.options = this.data;
+            if (!(this.value in this.options)) this.value = null;
+
+            this.$watch('search', (value) => {
+                if (!this.open || !value) return this.options = this.data;
+                this.options = Object.keys(this.data)
+                    .filter(key => this.data[key].toLowerCase().includes(value.toLowerCase()))
+                    .reduce((options, key) => {
+                        options[key] = this.data[key];
+                        return options;
+                    }, {});
+            });
+
+            this.$watch('data', (value) => {
+                if (!(this.value in this.options)) this.value = null;
+                this.options = this.data;
+            });
+
+            this.$watch('edit_employee', (value) => {
+                this.value = value; // Update value when selected changes
+                console.log(value);
+            });
+        },
+
+        selectOption: function() {
+            if (!this.open) return this.toggleListboxVisibility();
+            this.value = Object.keys(this.options)[this.focusedOptionIndex];
+            this.selected = this.value;
+            this.closeListbox();
+        },
+
+        toggleListboxVisibility: function() {
+            if (this.open) {
+                this.$refs.search.focus();
+            } else {
+                this.focusedOptionIndex = Object.keys(this.options).indexOf(this.value);
+                if (this.focusedOptionIndex < 0) this.focusedOptionIndex = 0;
+                this.open = true;
+                this.$nextTick(() => {
+                    this.$refs.search.focus();
+                    this.$refs.listbox.children[this.focusedOptionIndex].scrollIntoView({
+                        block: "nearest",
+                    });
+                });
+            }
+        },
+    }
+}
+
+
+function selectTask(config) {
+    return {
+        selected: config.selected,
+        data: config.data,
+        emptyOptionsMessage: config.emptyOptionsMessage ?? 'No results match your search.',
+        focusedOptionIndex: null,
+        name: config.name,
+        open: false,
+        options: {},
+        placeholder: config.placeholder ?? 'Select an option',
+        search: '',
+        value: config.selected, // Use the selected property to set the initial value
+
+        closeListbox: function() {
+            this.open = false;
+            this.focusedOptionIndex = null;
+            this.search = '';
+        },
+
+        focusNextOption: function() {
+            if (this.focusedOptionIndex === null) return this.focusedOptionIndex = Object.keys(this.options).length - 1;
+            if (this.focusedOptionIndex + 1 >= Object.keys(this.options).length) return;
+            this.focusedOptionIndex++;
+            this.$refs.listbox.children[this.focusedOptionIndex].scrollIntoView({
+                block: "center",
+            });
+        },
+
+        focusPreviousOption: function() {
+            if (this.focusedOptionIndex === null) return this.focusedOptionIndex = 0;
+            if (this.focusedOptionIndex <= 0) return;
+            this.focusedOptionIndex--;
+            this.$refs.listbox.children[this.focusedOptionIndex].scrollIntoView({
+                block: "center",
+            });
+        },
+
+        init: function() {
+            this.options = this.data;
+            if (!(this.value in this.options)) this.value = null;
+
+            this.$watch('search', (value) => {
+                if (!this.open || !value) return this.options = this.data;
+                this.options = Object.keys(this.data)
+                    .filter(key => this.data[key].toLowerCase().includes(value.toLowerCase()))
+                    .reduce((options, key) => {
+                        options[key] = this.data[key];
+                        return options;
+                    }, {});
+            });
+
+            this.$watch('data', (value) => {
+                if (!(this.value in this.options)) this.value = null;
+                this.options = this.data;
+            });
+
+
+            this.$watch('edit_task', (value) => {
+                this.value = value; // Update value when selected changes
+                console.log(value);
+            });
+        },
+
+        selectOption: function() {
+            if (!this.open) return this.toggleListboxVisibility();
+            this.value = Object.keys(this.options)[this.focusedOptionIndex];
+            this.selected = this.value;
+            this.closeListbox();
+        },
+
+        toggleListboxVisibility: function() {
+            if (this.open) {
+                this.$refs.search.focus();
+            } else {
+                this.focusedOptionIndex = Object.keys(this.options).indexOf(this.value);
+                if (this.focusedOptionIndex < 0) this.focusedOptionIndex = 0;
+                this.open = true;
+                this.$nextTick(() => {
+                    this.$refs.search.focus();
+                    this.$refs.listbox.children[this.focusedOptionIndex].scrollIntoView({
+                        block: "nearest",
+                    });
+                });
+            }
+        },
+    }
+}
 
-                            data: config.data,
-
-                            emptyOptionsMessage: config.emptyOptionsMessage ?? 'No results match your search.',
-
-                            focusedOptionIndex: null,
-
-                            name: config.name,
-
-                            open: false,
-
-                            options: {},
-
-                            placeholder: config.placeholder ?? 'Select an option',
-
-                            search: '',
-
-                            value: config.value,
-
-                            closeListbox: function() {
-                                this.open = false
-
-                                this.focusedOptionIndex = null
-
-                                this.search = ''
-                            },
-
-                            focusNextOption: function() {
-                                if (this.focusedOptionIndex === null) return this.focusedOptionIndex = Object.keys(this
-                                        .options)
-                                    .length - 1
-
-                                if (this.focusedOptionIndex + 1 >= Object.keys(this.options).length) return
-
-                                this.focusedOptionIndex++
-
-                                this.$refs.listbox.children[this.focusedOptionIndex].scrollIntoView({
-                                    block: "center",
-                                })
-                            },
-
-                            focusPreviousOption: function() {
-                                if (this.focusedOptionIndex === null) return this.focusedOptionIndex = 0
-
-                                if (this.focusedOptionIndex <= 0) return
-
-                                this.focusedOptionIndex--
-
-                                this.$refs.listbox.children[this.focusedOptionIndex].scrollIntoView({
-                                    block: "center",
-                                })
-                            },
-
-                            init: function() {
-                                this.options = this.data
-
-                                if (!(this.value in this.options)) this.value = null
-
-                                this.$watch('search', ((value) => {
-                                    if (!this.open || !value) return this.options = this.data
-
-                                    this.options = Object.keys(this.data)
-                                        .filter((key) => this.data[key].toLowerCase().includes(value
-                                            .toLowerCase()))
-                                        .reduce((options, key) => {
-                                            options[key] = this.data[key]
-                                            return options
-                                        }, {})
-                                }))
-                            },
-
-                            selectOption: function() {
-                                if (!this.open) return this.toggleListboxVisibility()
-
-                                this.value = Object.keys(this.options)[this.focusedOptionIndex]
-                                this.selected = this.value;
-                                this.closeListbox()
-
-                            },
-
-                            toggleListboxVisibility: function() {
-                                if (this.open) return this.closeListbox()
-
-                                this.focusedOptionIndex = Object.keys(this.options).indexOf(this.value)
-
-                                if (this.focusedOptionIndex < 0) this.focusedOptionIndex = 0
-
-                                this.open = true
-
-                                this.$nextTick(() => {
-                                    this.$refs.search.focus()
-
-                                    this.$refs.listbox.children[this.focusedOptionIndex].scrollIntoView({
-                                        block: "nearest"
-                                    })
-                                })
-                            },
-                        }
-                    }
-
-                    function selectTask(config) {
-                        return {
-
-
-                            selected: config.selected,
-
-                            data: config.data,
-
-                            emptyOptionsMessage: config.emptyOptionsMessage ?? 'No results match your search.',
-
-                            focusedOptionIndex: null,
-
-                            name: config.name,
-
-                            open: false,
-
-                            options: {},
-
-                            placeholder: config.placeholder ?? 'Select an option',
-
-                            search: '',
-
-                            value: config.value,
-
-                            closeListbox: function() {
-                                this.open = false
-
-                                this.focusedOptionIndex = null
-
-                                this.search = ''
-                            },
-
-                            focusNextOption: function() {
-                                if (this.focusedOptionIndex === null) return this.focusedOptionIndex = Object.keys(this
-                                        .options)
-                                    .length - 1
-
-                                if (this.focusedOptionIndex + 1 >= Object.keys(this.options).length) return
-
-                                this.focusedOptionIndex++
-
-                                this.$refs.listbox.children[this.focusedOptionIndex].scrollIntoView({
-                                    block: "center",
-                                })
-                            },
-
-                            focusPreviousOption: function() {
-                                if (this.focusedOptionIndex === null) return this.focusedOptionIndex = 0
-
-                                if (this.focusedOptionIndex <= 0) return
-
-                                this.focusedOptionIndex--
-
-                                this.$refs.listbox.children[this.focusedOptionIndex].scrollIntoView({
-                                    block: "center",
-                                })
-                            },
-
-                            init: function() {
-                                this.options = this.data
-
-                                if (!(this.value in this.options)) this.value = null
-
-                                this.$watch('search', ((value) => {
-                                    if (!this.open || !value) return this.options = this.data
-
-                                    this.options = Object.keys(this.data)
-                                        .filter((key) => this.data[key].toLowerCase().includes(value
-                                            .toLowerCase()))
-                                        .reduce((options, key) => {
-                                            options[key] = this.data[key]
-                                            return options
-                                        }, {})
-                                }))
-                            },
-
-                            selectOption: function() {
-                                if (!this.open) return this.toggleListboxVisibility()
-
-                                this.value = Object.keys(this.options)[this.focusedOptionIndex]
-                                this.selected = this.value;
-
-                                this.closeListbox()
-
-                            },
-
-                            toggleListboxVisibility: function() {
-                                if (this.open) return this.closeListbox()
-
-                                this.focusedOptionIndex = Object.keys(this.options).indexOf(this.value)
-
-                                if (this.focusedOptionIndex < 0) this.focusedOptionIndex = 0
-
-                                this.open = true
-
-                                this.$nextTick(() => {
-                                    this.$refs.search.focus()
-
-                                    this.$refs.listbox.children[this.focusedOptionIndex].scrollIntoView({
-                                        block: "nearest"
-                                    })
-                                })
-                            },
-                        }
-                    }
                 </script>
 
             </div>
         </div>
 
-        <div x-show="DeleteModalOpen" x-transition=""
+        <div x-cloak x-show="DeleteModalOpen" x-transition=""
             class="fixed top-0 left-0 flex items-center justify-center w-full h-full min-h-screen px-4 py-5 z-999999 bg-black/90">
             <div class="relative p-4 text-center bg-white rounded-lg shadow dark:bg-boxdark sm:p-6">
                 <button type="button" class="text-gray-400 absolute top-2.5 right-2.5 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm p-1.5 ml-auto inline-flex items-center dark:hover:bg-gray-600 dark:hover:text-white" @click="DeleteModalOpen = false">

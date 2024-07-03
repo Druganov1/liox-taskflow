@@ -38,7 +38,7 @@ class Tasks extends Model
 
     public function wordlist()
     {
-        return $this->belongsTo(Wordlist::class, 'type', 'word');
+        return $this->belongsTo(Wordlist::class, 'type', 'id');
     }
 
     public function createdBy()

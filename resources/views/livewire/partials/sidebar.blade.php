@@ -200,6 +200,17 @@
                                         </a>
                                     </li>
 
+                                    <li>
+                                        <a class="group relative flex items-center gap-2.5 rounded-md px-4 font-medium text-bodydark2 duration-300 ease-in-out hover:text-white"
+                                            wire:navigate href="{{ route('tasks', ['department' => 'PRJ']) }}"
+                                            :class="{{ request()->routeIs('tasks') && request()->route('department') == 'PRJ' ? 'true' : 'false' }}
+                                                &&
+                                                '!text-white'">
+                                            <i class="fa-solid fa-map"></i>
+                                            PRO
+                                        </a>
+                                    </li>
+
 
 
                                 </ul>

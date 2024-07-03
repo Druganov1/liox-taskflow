@@ -25,6 +25,8 @@ class Wordlist extends Component
         5 => 'DMS',
         6 => 'MCD',
         7 => 'TEN',
+        8 => 'PRJ',
+
     ];
 
     public $selectedDepartment = 1;
@@ -38,13 +40,14 @@ class Wordlist extends Component
     public $linkedTasks = null;
     public $wordIdToDelete = null;
     public $ShowDeleteModal = false;
+    public $type = 'new';
+    public $edit_id = null;
 
 
     #[Validate('required', message: 'Vul een woord in')]
     #[Validate('min:3', message: 'Het woord moet minimaal 3 karakters bevatten')]
     #[Validate('max:255', message: 'Het woord mag maximaal 255 karakters bevatten')]
     #[Validate('regex:/^[a-zA-Z\s]*$/', message: 'Het woord mag alleen letters bevatten')]
-    #[Validate('unique:wordlist,word', message: 'Dit woord bestaat al')]
     public $word;
 
 
@@ -53,6 +56,7 @@ class Wordlist extends Component
     {
 
         $this->wordIdToDelete = $wordId;
+
 
         $word = LioxWordlist::find($wordId);
         $this->linkedTasks = $word->tasks()->count();
@@ -74,6 +78,33 @@ class Wordlist extends Component
     public function addWord(){
         $this->validate();
 
+        $rules = [
+            'word' => 'unique:wordlist,word',
+        ];
+
+        if ($this->type == 'edit') {
+            $rules['word'] .= ',' . $this->edit_id;
+        }
+
+        $messages = [
+            'word.unique' => 'Dit woord bestaat al',
+        ];
+
+        $this->validateOnly('word', $rules, $messages);
+
+        if ($this->type == 'edit') {
+            $word = LioxWordlist::find($this->edit_id);
+            $word->update([
+                'word' => $this->word,
+                'priority' => $this->priority,
+            ]);
+
+            $this->notify('Success', 'success', 'Woord is aangepast');
+            $this->word = '';
+            $this->priority = 1;
+            return;
+        }
+
         LioxWordlist::create([
             'word' => $this->word,
             'priority' => $this->priority,
@@ -82,7 +113,7 @@ class Wordlist extends Component
 
         $this->word = '';
         $this->priority = 1;
-        $this->notify('Success', 'success', 'Woord toegevoegd');
+        $this->notify('Success', 'success', 'Woord is toegevoegd');
 
     }
 
