@@ -27,6 +27,6 @@ class wordlist extends Model
     // relation, hasmany tasks, check if word is used in tasks
     public function tasks()
     {
-        return $this->hasMany(Tasks::class, 'type', 'word');
+        return $this->hasMany(Tasks::class, 'type', 'id');
     }
 }

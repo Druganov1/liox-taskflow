@@ -19,23 +19,12 @@ class Tasks extends Component
     use WithPagination;
     use ShowToast;
 
-
     public $dept;
 
     public $employees;
     public $words;
 
-
-    public $departments = [
-        'CRF',
-        'KAM',
-        'HRM',
-        'ICT',
-        'MCD',
-        'TEN',
-        'PRJ',
-    ];
-
+    public $departments = ['CRF', 'KAM', 'HRM', 'ICT', 'MCD', 'TEN', 'PRJ'];
 
     #[Validate('required', message: 'Kies een deadline')]
     #[Validate('date', message: 'Geen geldige datum')]
@@ -54,7 +43,6 @@ class Tasks extends Component
     #[Validate('required', message: 'Kies een prioriteit')]
     public $taskPriority = 0;
 
-
     public $existingRecords = false;
     public $perPage = 10;
     public $searchQuery = '';
@@ -62,11 +50,16 @@ class Tasks extends Component
     #[Validate('required', message: 'Kies een vestiging')]
     public $location = 'NIJ';
 
+    public $taskClass = 'HT';
+
     public $filter = '';
     public $deleteModal;
 
     public $taskIdToDelete;
     public $edit = false;
+
+    public $taskIdToEdit;
+    public $openModal;
 
 
 
@@ -78,65 +71,81 @@ class Tasks extends Component
     public function confirmDelete()
     {
         LioxTask::find($this->taskIdToDelete)->delete();
-        $this->notify("Success", "success", "Taak is verwijderd");
+        $this->notify('Success', 'success', 'Taak is verwijderd');
         $this->deleteModal = false;
-
     }
 
-    public function createTask(){
+    public function createTask()
+    {
+        //validate the input
+        $this->validate();
 
-    //validate the input
-$this->validate();
+        $formattedDeadline = \Carbon\Carbon::parse($this->taskDeadline)->toDateTimeString();
 
-    $formattedDeadline = \Carbon\Carbon::parse($this->taskDeadline)->toDateTimeString();
+        $attributes = [
+            'deadline' => $formattedDeadline,
+            'assignee' => $this->selectedEmployee !== '' ? $this->selectedEmployee : null,
+            'description' => $this->taskDescription,
+            'priority' => $this->taskPriority,
+            'type' => $this->taskType,
+            'department' => $this->dept,
+            'office_location' => $this->location,
+            'class' => $this->taskClass,
+        ];
 
-    LioxTask::create([
-        'deadline' => $formattedDeadline,
-        'assignee' => $this->selectedEmployee,
-        'description' => $this->taskDescription,
-        'priority' => $this->taskPriority,
-        'created_by' => auth()->user()->id,
-        'type' => $this->taskType,
-        'department' => $this->dept
-    ]);
+        $taskExists = LioxTask::find($this->taskIdToEdit) !== null;
 
+        // Add 'created_by' only if the task does not exist
+        if (!$taskExists) {
+            $attributes['created_by'] = auth()->user()->id;
+        }
 
-    $this->taskDeadline = null;
-    $this->taskType = null;
-    $this->taskDescription = null;
-    if(!$this->existingRecords){
-        $this->existingRecords = true;}
+        LioxTask::updateOrCreate(
+            ['id' => $this->taskIdToEdit], // Attributes to search for
+            $attributes, // Attributes to update or create
+        );
 
-    $this->notify("Success", "success", "Taak is aangemaakt");
+        $this->taskDeadline = null;
+        $this->taskType = null;
+        $this->selectedEmployee = null;
+        $this->taskDescription = null;
+        $this->edit = false;
+        if (!$this->existingRecords) {
+            $this->existingRecords = true;
+        }
 
+        if ($this->taskIdToEdit) {
+            $this->notify('Success', 'success', 'Taak is aangepast');
+            $this->taskIdToEdit = null;
+            $this->openModal = false;
 
-
+            return;
+        }
+        $this->notify('Success', 'success', 'Taak is aangemaakt');
     }
-
-
 
     public function mount()
     {
-
-
         $this->dept = request()->route('department');
-
 
         if (!in_array($this->dept, $this->departments)) {
             abort(404);
             return;
         }
 
-        $this->words = LioxWordlist::where('department', $this->dept)->pluck('word', 'id')->toArray();
-
+        $this->words = LioxWordlist::where('department', $this->dept)
+            ->pluck('word', 'id')
+            ->toArray();
 
         $this->existingRecords = LioxTask::where('department', $this->dept)->exists();
     }
 
-
     public function render()
     {
-        $this->employees = User::where('department', $this->dept)->where('office_location', $this->location)->pluck('name', 'id')->toArray();
+        $this->employees = User::where('department', $this->dept)
+            ->where('office_location', $this->location)
+            ->pluck('name', 'id')
+            ->toArray();
         $query = LioxTask::query();
 
         if (!empty($this->searchQuery)) {
@@ -146,7 +155,7 @@ $this->validate();
         if ($this->filter === 'expired') {
             $query->where('deadline', '<', now());
         } elseif ($this->filter === 'unfinished') {
-            $query->where('completed',  0);
+            $query->where('completed', 0);
         } elseif ($this->filter === 'finished') {
             $query->where('completed', 1);
         }

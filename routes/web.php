@@ -9,6 +9,9 @@ use Illuminate\Support\Facades\Auth;
 use App\Livewire\Auth\Dashboard as AuthDashboard;
 use App\Livewire\Auth\Dashboard\Admin\Wordlist;
 use App\Livewire\Auth\Dashboard\Tasks;
+use App\Livewire\Auth\Dashboard\User\Tasks as UserTasks;
+use Spatie\Permission\Models\Role;
+
 
 
 
@@ -48,8 +51,10 @@ Route::middleware(['auth'])->group(function () {
     Route::group(['prefix' => 'dashboard'], function () {
         Route::get('/', AuthDashboard\home::class)->name('dashboard');
         Route::get('/tasks/{department}', Tasks::class)->name('tasks');
+        Route::get('/assignments', UserTasks::class)->name('user.assignments');
 
-        Route::group(['prefix' => 'admin'], function () {
+
+        Route::group(['prefix' => 'admin', 'middleware' => ['role:admin']], function () {
             Route::get('/wordlist', Wordlist::class)->name('admin.wordlist');
 
         });

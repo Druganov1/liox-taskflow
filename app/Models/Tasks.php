@@ -20,6 +20,8 @@ class Tasks extends Model
         'completed_at',
         'created_by',
         'department',
+        'office_location',
+        'class',
     ];
 
     public function scopeSearch($query, $searchQuery)
