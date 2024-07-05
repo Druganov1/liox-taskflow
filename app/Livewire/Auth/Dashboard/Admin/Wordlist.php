@@ -126,14 +126,15 @@ class Wordlist extends Component
         $query = LioxWordList::query();
         $query->where('department', $this->departments[$this->selectedDepartment]);
 
+        $list = LioxWordList::where('department', $this->departments[$this->selectedDepartment]);
+
         if (!empty($this->searchQuery)) {
             $query->search($this->searchQuery);
         }
 
         $words = $query->paginate($this->perPage);
 
-        $this->existingRecords = $query->count() > 0;
-
+        $this->existingRecords = $list->count() > 0;
         return view('livewire.auth.dashboard.admin.wordlist', compact('words'));
     }
 

@@ -837,6 +837,7 @@
                                 this.$watch('data', (value) => {
                                     if (!(this.value in this.options)) this.value = null;
                                     this.options = this.data;
+                                    console.log('data changed')
                                 });
 
                                 this.$watch('selectedEmployee', (value) => {

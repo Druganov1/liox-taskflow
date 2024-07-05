@@ -25,8 +25,7 @@
 
             <div
                 class="mb-5 bg-white border rounded-lg border-stroke shadow-default dark:border-strokedark dark:bg-boxdark">
-                <div class="w-1/5 px-3 py-3" x-data="{ hasError: false }"><!--  -->
-
+                <div class="w-full sm:w-1/5 px-3 py-3" x-data="{ hasError: false }"><!-- Adjusted width for responsiveness -->
                     <label class="block mb-3 text-sm font-medium text-black dark:text-white">
                         Afdeling
                     </label>

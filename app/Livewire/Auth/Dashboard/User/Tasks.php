@@ -45,16 +45,14 @@ class Tasks extends Component
     public function updateTask()
     {
         //validate the input
-        $this->validate();
 
         $attributes = [
-            'status' => $this->status,
+            'completed' => $this->status,
         ];
 
-        LioxTask::updateOrCreate(
-            ['id' => $this->taskIdToEdit], // Attributes to search for
-            $attributes, // Attributes to update or create
-        );
+        LioxTask::where('id', $this->taskIdToEdit)->update($attributes);
+
+        $this->openModal = false;
 
         $this->notify('Success', 'success', 'Taak is bijgewerkt');
     }
@@ -62,6 +60,8 @@ class Tasks extends Component
 
     public function render()
     {
+
+
         $this->existingRecords = LioxTask::where('assignee', auth()->user()->id)->exists();
 
 

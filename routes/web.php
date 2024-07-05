@@ -10,6 +10,7 @@ use App\Livewire\Auth\Dashboard as AuthDashboard;
 use App\Livewire\Auth\Dashboard\Admin\Wordlist;
 use App\Livewire\Auth\Dashboard\Tasks;
 use App\Livewire\Auth\Dashboard\User\Tasks as UserTasks;
+use App\Livewire\Auth\Dashboard\Admin\Usermanagement;
 use Spatie\Permission\Models\Role;
 
 
@@ -56,6 +57,7 @@ Route::middleware(['auth'])->group(function () {
 
         Route::group(['prefix' => 'admin', 'middleware' => ['role:admin']], function () {
             Route::get('/wordlist', Wordlist::class)->name('admin.wordlist');
+            Route::get('/users', Usermanagement::class)->name('admin.users');
 
         });
 

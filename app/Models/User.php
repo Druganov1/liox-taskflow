@@ -32,6 +32,18 @@ class User extends Authenticatable
 
     ];
 
+
+    public function scopeSearch($query, $searchQuery)
+    {
+        $query->where('name', 'like', "%{$searchQuery}%")
+              ->orWhere('email', 'like', "%{$searchQuery}%");
+    }
+
+    public function tasks()
+    {
+        return $this->hasMany(Tasks::class, 'assignee');
+    }
+
     /**
      * The attributes that should be hidden for serialization.
      *

@@ -69,6 +69,8 @@
                                         <option value="MCD" class="text-body">Marketing Communicatie & Design (MCD)
                                         </option>
                                         <option value="TEN" class="text-body">Liox tenders (TEN)</option>
+                                        <option value="PRO" class="text-body">Liox projecten (PRO)</option>
+
 
 
 
@@ -200,7 +202,7 @@
                             </div>
                         </div>
                         <p class="mb-10 text-xs font-sm">
-                            Je kan deze gegevens ten alle tijden aanpassen in je profielinstellingen.
+                            Het bestuur kan deze gegevens aanpassen mochten deze verkeerd zijn.
                         </p>
                         <div class="flex flex-wrap -mx-3 gap-y-4">
 

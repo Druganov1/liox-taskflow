@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use Laravel\Socialite\Facades\Socialite;
 
 class ProviderController extends Controller
@@ -46,6 +47,7 @@ class ProviderController extends Controller
                     'email_verified_at' => now(),
                     'avatar' => $SocialUser->getAvatar(),
                 ]);
+                $user->assignRole('user');
             } else { // if user exists, then see if there are changes on the profile then update them
                 $userData = [
                     'name' => $SocialUser->getName(),
@@ -73,9 +75,34 @@ class ProviderController extends Controller
 
 
         } catch (\Exception $e) {
-            dd($e);
-            return redirect('/login')->withErrors(['error' => 'Er is een onbekende fout opgetreden. Probeer het later opnieuw.']);
+
+            $exceptionMessage = $e->getMessage();
+            $faultcode = $this->generateFaultCode();
+            Log::error('FAULTCODE: '.$faultcode.' || Login error: ' . $exceptionMessage);
+            return redirect('/login')->withErrors(['error' => 'Er is een onbekende fout opgetreden. Probeer het later opnieuw. Meldcode: '. $faultcode]);
         }
 
+
     }
+
+    private function generateFaultCode() {
+        $letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        $numbers = '0123456789';
+
+        $code = '';
+
+        // Generate 2 random letters
+        for ($i = 0; $i < 2; $i++) {
+            $code .= $letters[rand(0, strlen($letters) - 1)];
+        }
+
+        // Generate 4 random numbers
+        for ($i = 0; $i < 4; $i++) {
+            $code .= $numbers[rand(0, strlen($numbers) - 1)];
+        }
+
+        return $code;
+    }
+
+
 }
