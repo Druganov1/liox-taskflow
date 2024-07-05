@@ -51,7 +51,7 @@ Route::middleware(['auth'])->group(function () {
     //  /dashboard group
     Route::group(['prefix' => 'dashboard'], function () {
         Route::get('/', AuthDashboard\home::class)->name('dashboard');
-        Route::get('/tasks/{department}', Tasks::class)->middleware(['role:editor,admin'])->name('tasks');
+        Route::get('/tasks/{department}', Tasks::class)->middleware(['role:editor|admin'])->name('tasks');
         Route::get('/assignments', UserTasks::class)->name('user.assignments');
 
 
