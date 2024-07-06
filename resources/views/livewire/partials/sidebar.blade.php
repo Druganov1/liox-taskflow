@@ -239,7 +239,7 @@
                                                 &&
                                                 '!text-white'">
                                             <i class="fa-solid fa-map"></i>
-                                            PRO
+                                            PRJ
                                         </a>
                                     </li>
 

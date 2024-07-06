@@ -236,7 +236,7 @@
                                                     Design (MCD)
                                                 </option>
                                                 <option value="TEN" class="text-body">Liox tenders (TEN)</option>
-                                                <option value="PRO" class="text-body">Liox projecten (PRO)</option>
+                                                <option value="PRJ" class="text-body">Liox projecten (PRJ)</option>
 
 
 
