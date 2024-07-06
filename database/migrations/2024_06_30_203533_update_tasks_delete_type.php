@@ -12,8 +12,6 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('tasks', function (Blueprint $table) {
-            // First drop the foreign key constraint if it exists
-            $table->dropForeign(['type']);
             // Then drop the type column
             $table->dropColumn('type');
         });
