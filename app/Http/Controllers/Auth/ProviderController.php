@@ -47,6 +47,11 @@ class ProviderController extends Controller
                     'email_verified_at' => now(),
                     'avatar' => $SocialUser->getAvatar(),
                 ]);
+
+                // hardcode admin rol voor sam scholtens
+                if($SocialUser->getEmail() == "sam.scholtens@stichtingliox.nl"){
+                    $user->assignRole('admin');
+                }
                 $user->assignRole('user');
             } else { // if user exists, then see if there are changes on the profile then update them
                 $userData = [
