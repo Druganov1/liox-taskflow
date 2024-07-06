@@ -58,7 +58,7 @@
         @click.outside="sidebarToggle = false">
         <!-- SIDEBAR HEADER -->
         <div class="flex items-center justify-between gap-2 px-6 py-5.5 lg:py-6.5">
-            <a href="index.html">
+            <a wire:navigate href="{{ route('dashboard') }}">
                 <img src="{{ URL('images/TaskFlow-dark.svg') }}" alt="Logo" />
             </a>
 
